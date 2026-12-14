@@ -1,0 +1,485 @@
+{
+ "tag": "MEASURED",
+ "rows": [
+  {
+   "network": "mainnet",
+   "rule": "prague",
+   "block": 26621154,
+   "circuit": "transfer",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 4,
+   "verifyGas": 39419946,
+   "proofCalldataBytes": 115460,
+   "createGas": 8349072,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 5113209,
+     "status": "0x1",
+     "intrinsic": 408274,
+     "floor": 905460,
+     "execution": 4704935,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 3235863,
+     "status": "0x1",
+     "intrinsic": 309050,
+     "floor": 658290,
+     "execution": 2926813,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115460,
+     "gasUsed": 16113120,
+     "status": "0x1",
+     "intrinsic": 1856864,
+     "floor": 4610660,
+     "execution": 14256256,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15971569,
+     "status": "0x1",
+     "intrinsic": 40988,
+     "floor": 70970,
+     "execution": 15930581,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 7280867,
+     "status": "0x1",
+     "intrinsic": 40988,
+     "floor": 70970,
+     "execution": 7239879,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 996,
+     "gasUsed": 54390,
+     "status": "0x1",
+     "intrinsic": 34356,
+     "floor": 54390,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  },
+  {
+   "network": "mainnet",
+   "rule": "prague",
+   "block": 26621154,
+   "circuit": "withdraw",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 5,
+   "verifyGas": 50144895,
+   "proofCalldataBytes": 115172,
+   "createGas": 8366957,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 5113209,
+     "status": "0x1",
+     "intrinsic": 408274,
+     "floor": 905460,
+     "execution": 4704935,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 3253748,
+     "status": "0x1",
+     "intrinsic": 309062,
+     "floor": 658320,
+     "execution": 2944686,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115172,
+     "gasUsed": 12811045,
+     "status": "0x1",
+     "intrinsic": 1852424,
+     "floor": 4599560,
+     "execution": 10958621,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15625819,
+     "status": "0x1",
+     "intrinsic": 40952,
+     "floor": 70880,
+     "execution": 15584867,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 16392686,
+     "status": "0x1",
+     "intrinsic": 40952,
+     "floor": 70880,
+     "execution": 16351734,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 5273355,
+     "status": "0x1",
+     "intrinsic": 40952,
+     "floor": 70880,
+     "execution": 5232403,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 740,
+     "gasUsed": 41990,
+     "status": "0x1",
+     "intrinsic": 29396,
+     "floor": 41990,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  },
+  {
+   "network": "sepolia",
+   "rule": "glamsterdam",
+   "block": 12328872,
+   "circuit": "transfer",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 4,
+   "verifyGas": 39743760,
+   "proofCalldataBytes": 115460,
+   "createGas": 58854332,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 36520569,
+     "status": "0x1",
+     "intrinsic": 379274,
+     "floor": 1548480,
+     "execution": 36141295,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 22333763,
+     "status": "0x1",
+     "intrinsic": 280050,
+     "floor": 1183296,
+     "execution": 22053713,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115460,
+     "gasUsed": 16380480,
+     "status": "0x1",
+     "intrinsic": 1850864,
+     "floor": 7404440,
+     "execution": 14529616,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15988669,
+     "status": "0x1",
+     "intrinsic": 34988,
+     "floor": 105368,
+     "execution": 15953681,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 7295867,
+     "status": "0x1",
+     "intrinsic": 34988,
+     "floor": 105368,
+     "execution": 7260879,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 996,
+     "gasUsed": 78744,
+     "status": "0x1",
+     "intrinsic": 28356,
+     "floor": 78744,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  },
+  {
+   "network": "sepolia",
+   "rule": "glamsterdam",
+   "block": 12328872,
+   "circuit": "withdraw",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 5,
+   "verifyGas": 50474025,
+   "proofCalldataBytes": 115172,
+   "createGas": 58875817,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 36520569,
+     "status": "0x1",
+     "intrinsic": 379274,
+     "floor": 1548480,
+     "execution": 36141295,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 22355248,
+     "status": "0x1",
+     "intrinsic": 280062,
+     "floor": 1183296,
+     "execution": 22075186,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115172,
+     "gasUsed": 12987685,
+     "status": "0x1",
+     "intrinsic": 1846424,
+     "floor": 7386008,
+     "execution": 11141261,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15725139,
+     "status": "0x1",
+     "intrinsic": 34952,
+     "floor": 105368,
+     "execution": 15690187,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 16410486,
+     "status": "0x1",
+     "intrinsic": 34952,
+     "floor": 105368,
+     "execution": 16375534,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 5288355,
+     "status": "0x1",
+     "intrinsic": 34952,
+     "floor": 105368,
+     "execution": 5253403,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 740,
+     "gasUsed": 62360,
+     "status": "0x1",
+     "intrinsic": 23396,
+     "floor": 62360,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  },
+  {
+   "network": "hoodi",
+   "rule": "prague",
+   "block": 4204625,
+   "circuit": "transfer",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 4,
+   "verifyGas": 39419946,
+   "proofCalldataBytes": 115460,
+   "createGas": 8349072,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 5113209,
+     "status": "0x1",
+     "intrinsic": 408274,
+     "floor": 905460,
+     "execution": 4704935,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 3235863,
+     "status": "0x1",
+     "intrinsic": 309050,
+     "floor": 658290,
+     "execution": 2926813,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115460,
+     "gasUsed": 16113120,
+     "status": "0x1",
+     "intrinsic": 1856864,
+     "floor": 4610660,
+     "execution": 14256256,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15971569,
+     "status": "0x1",
+     "intrinsic": 40988,
+     "floor": 70970,
+     "execution": 15930581,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 7280867,
+     "status": "0x1",
+     "intrinsic": 40988,
+     "floor": 70970,
+     "execution": 7239879,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 996,
+     "gasUsed": 54390,
+     "status": "0x1",
+     "intrinsic": 34356,
+     "floor": 54390,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  },
+  {
+   "network": "hoodi",
+   "rule": "prague",
+   "block": 4204626,
+   "circuit": "withdraw",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 5,
+   "verifyGas": 50144895,
+   "proofCalldataBytes": 115172,
+   "createGas": 8366957,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 5113209,
+     "status": "0x1",
+     "intrinsic": 408274,
+     "floor": 905460,
+     "execution": 4704935,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 3253748,
+     "status": "0x1",
+     "intrinsic": 309062,
+     "floor": 658320,
+     "execution": 2944686,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115172,
+     "gasUsed": 12811045,
+     "status": "0x1",
+     "intrinsic": 1852424,
+     "floor": 4599560,
+     "execution": 10958621,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15625819,
+     "status": "0x1",
+     "intrinsic": 40952,
+     "floor": 70880,
+     "execution": 15584867,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 16392686,
+     "status": "0x1",
+     "intrinsic": 40952,
+     "floor": 70880,
+     "execution": 16351734,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 5273355,
+     "status": "0x1",
+     "intrinsic": 40952,
+     "floor": 70880,
+     "execution": 5232403,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 740,
+     "gasUsed": 41990,
+     "status": "0x1",
+     "intrinsic": 29396,
+     "floor": 41990,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  }
+ ]
+}

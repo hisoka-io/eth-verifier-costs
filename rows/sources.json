@@ -1,0 +1,98 @@
+{
+ "note": "Rows of the verifier-cost table. tx rows are re-derived here with txcost from public receipts (MEASURED); read rows quote a project's own published figure (READ) and add a Glamsterdam projection (DERIVED) where the calldata composition is stated. Scope is per row.",
+ "tx": [
+  {
+   "id": "railgun-unshield",
+   "project": "RAILGUN",
+   "system": "Groth16 over BN254 (snarkjs-style verifier)",
+   "scope": "one unshield transaction, whole transaction including pool logic",
+   "network": "mainnet",
+   "hash": "0xa1043fe51b829bbcc6dacadc47edb3a59048547b80537ca8798f7dc6ccf1dcbb",
+   "source": "https://etherscan.io/tx/0xa1043fe51b829bbcc6dacadc47edb3a59048547b80537ca8798f7dc6ccf1dcbb"
+  },
+  {
+   "id": "privacy-pools-withdraw",
+   "project": "Privacy Pools (0xbow, ETH pool)",
+   "system": "Groth16 over BN254 (circom, snarkjs-style verifier)",
+   "scope": "one withdrawal transaction, whole transaction including pool logic and relay; the {count} latest withdrawals in blocks {fromBlock} to {toBlock}",
+   "network": "mainnet",
+   "hashes": [
+    "0x96b2cb34950f6a9fa967581ef4005a12f55f4430cf882a273a4384eebee52dd4",
+    "0x9c4e21635a4a18203a9334fefd87ff29a58cad6c094caf669fa173a029263b07",
+    "0x037b6b0fc3540da177ac5cee767472b45c6f503c0cc6655fd17efd88294b5d41",
+    "0x6756a3b8c906754deedf83237ed13c311f693b3835c9d99d039724275c6ce4a0",
+    "0xfad365adb6542ea5202851d33224ccff1f2a419cd6235cc0cd2eec06c706f777"
+   ],
+   "source": "pool 0xf241d57c6debae225c0f2e6ea1529373c9a9c9fb from 0xbow-io/privacy-pools-core docs/docs/deployments.md at df4bf730 (read 2026-12-13); transactions picked by rows/find_withdrawals.py from the pool's Withdrawn events"
+  },
+  {
+   "id": "tornado-withdraw-1eth",
+   "project": "Tornado Cash (1 ETH instance)",
+   "system": "Groth16 over BN254 (circom, snarkjs-style verifier)",
+   "scope": "one withdrawal transaction, whole transaction including pool logic and relay; the {count} latest withdrawals in blocks {fromBlock} to {toBlock}",
+   "network": "mainnet",
+   "hashes": [
+    "0x7fe168071260789cd46f35a2f63b75fe9a42930eb87e3a06178488a95ae9b4ab",
+    "0x95b67ce79e5f5da7a2485596cab28cd5c2c5c46e2a18ca176c4d6d6c726d79e9",
+    "0x8877cafe8abd78b0a8e297efe6434e69857b034ae4d65afb1887fd571324730f",
+    "0xe8adb621c7337bcde3775ccd6a670af9d55f314e35902af2a7dc091618e63096",
+    "0x2789abe348596abfb0a83a0f95c5070b0622fcbe867e082712e78b419c297614"
+   ],
+   "source": "instance 0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936 from tornadocash/tornado-cli config.js (master, read 2026-12-13, file sha256 5aada64971db1a8dbe8e144b8f917783eab097cc248276841b2d40dd9f27e638); transactions picked by rows/find_withdrawals.py from the instance's Withdrawal events"
+  }
+ ],
+ "read": [
+  {
+   "id": "tacit-starfish",
+   "project": "Tacit STARFISH",
+   "system": "Ziren hash-based STARK leg plus SP1 leg",
+   "scope": "per block of spends, four transactions (about 20M to settle the Ziren proof, 0.47M to 0.67M to land)",
+   "gasUsed": "20.5M to 20.7M",
+   "calldataBytes": null,
+   "source": "https://tacit.finance/starfish/docs/ (section 07 Numbers, read 2026-12-13, page sha256 73c03687b4f976baf14bcad258e247276d44b4e373cb8125e490a73ab63ce653)"
+  },
+  {
+   "id": "zksync-airbender-v3",
+   "project": "ZKsync Airbender v3 (era-contracts PR 2760, open on 2026-12-13)",
+   "system": "GKR + WHIR",
+   "scope": "per batch proof, the verify-and-record transaction; about 22,840 gas per further batch recorded (PR 2771)",
+   "gasUsed": 5330077,
+   "execution": 3569921,
+   "calldataBytes": 109268,
+   "zeroBytes": 761,
+   "derivation": "3,569,921 execution + 1,739,156 calldata + 21,000; calldata 1,739,156 = 4 x 761 + 16 x 108,507",
+   "source": "https://github.com/matter-labs/era-contracts/pull/2760 (head 7d9e2dd7, read 2026-12-13)"
+  },
+  {
+   "id": "sol-whir-p3-koalabear-quintic",
+   "project": "ethereum/sol-whir-p3",
+   "system": "WHIR over KoalaBear quintic extension",
+   "scope": "one native verification, dense proof seed-1 (anvil receipt, Prague target)",
+   "gasUsed": 2972399,
+   "execution": 2081471,
+   "calldataBytes": 54660,
+   "zeroBytes": null,
+   "source": "https://github.com/ethereum/sol-whir-p3 README 'Latest measurements' at b82359ec (read 2026-12-13; no licence file, cited only)"
+  },
+  {
+   "id": "sol-whir-p3-leanvm-terminal",
+   "project": "ethereum/sol-whir-p3",
+   "system": "LeanVM grouped terminal (WHIR, Keccak)",
+   "scope": "one native verification (anvil, Cancun, 1e9 block gas limit); runtime 62,623 B, above EIP-170, inside EIP-7954",
+   "gasUsed": 10666368,
+   "execution": 9127132,
+   "calldataBytes": 99044,
+   "calldataGas": 1518236,
+   "source": "https://github.com/ethereum/sol-whir-p3 README 'Latest measurements' at b82359ec (read 2026-12-13; no licence file, cited only)"
+  },
+  {
+   "id": "zkleanvm-terminal",
+   "project": "zerc20io/zkLeanVM",
+   "system": "leanVM with a Keccak terminal layer (WHIR)",
+   "scope": "one terminal proof transaction, profile upstream_100 (100-bit), of which the verifier executes about 6.5M",
+   "gasUsed": "~8.0M",
+   "calldataBytes": "~102 KB",
+   "source": "https://github.com/zerc20io/zkLeanVM README at e03a0000 (read 2026-12-13; no licence file, cited only)"
+  }
+ ]
+}

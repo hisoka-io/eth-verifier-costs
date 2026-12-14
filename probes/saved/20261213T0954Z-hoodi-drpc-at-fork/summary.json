@@ -1,0 +1,75 @@
+{
+ "chainId": 560048,
+ "network": "hoodi",
+ "block": 4204098,
+ "timestamp": 1797155652,
+ "blockGasLimit": 60000000,
+ "simulatedTime": 1797361944,
+ "ruleByTimestamp": "glamsterdam",
+ "client": "Geth/v10.0.0/drpc",
+ "rows": [
+  {
+   "probe": "base",
+   "status": 1,
+   "gasUsed": 15000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-nonzero",
+   "status": 1,
+   "gasUsed": 79000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-zero",
+   "status": 1,
+   "gasUsed": 79000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-24576",
+   "status": 1,
+   "gasUsed": 37817028,
+   "error": null,
+   "gasLimitSent": 59000000
+  },
+  {
+   "probe": "create-24577",
+   "status": 1,
+   "gasUsed": 37818582,
+   "error": null,
+   "gasLimitSent": 59000000
+  },
+  {
+   "probe": "create-65536",
+   "status": 0,
+   "gasUsed": 59000000,
+   "error": "contract creation code storage out of gas",
+   "gasLimitSent": 59000000
+  },
+  {
+   "probe": "create-65537",
+   "status": 0,
+   "gasUsed": 59000000,
+   "error": "EVM error: CreateContractSizeLimit",
+   "gasLimitSent": 59000000
+  },
+  {
+   "probe": "sstore-fresh",
+   "status": 1,
+   "gasUsed": 125026,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "sstore-update",
+   "status": 1,
+   "gasUsed": 27106,
+   "error": null,
+   "gasLimitSent": 16777216
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "method": "debug_traceTransaction",
+ "params": [
+  "0xbf4b205aeaee6ebc6493d8cb78f283c6e034717d386fcac40588233a19d8201c",
+  {
+   "tracer": "callTracer"
+  }
+ ]
+}

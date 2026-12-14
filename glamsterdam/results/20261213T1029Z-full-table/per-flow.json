@@ -1,0 +1,605 @@
+{
+ "base": {
+  "network": "mainnet",
+  "rule": "prague",
+  "baseBlock": 26620746,
+  "baseTime": 1797157787,
+  "transactions": 160,
+  "statusOk": 159
+ },
+ "glam": [
+  {
+   "network": "sepolia",
+   "rule": "glamsterdam",
+   "baseBlock": 12328481,
+   "baseTime": 1797157848,
+   "transactions": 160,
+   "statusOk": 159
+  },
+  {
+   "network": "hoodi",
+   "rule": "glamsterdam",
+   "baseBlock": 4204264,
+   "baseTime": 1797157908,
+   "transactions": 160,
+   "statusOk": 159
+  }
+ ],
+ "rows": [
+  {
+   "flow": "deploy: 31 deploy.ts transactions (sum)",
+   "transactions": 31,
+   "calldataBytes": 320943,
+   "anvilGasUsed": 70211453,
+   "mainnet": 70211453,
+   "sepolia": 489530566,
+   "delta_sepolia": {
+    "total": 419319113,
+    "base_2780": -830000,
+    "calldata_mix_gas": -12,
+    "floor_7976": 0,
+    "execution": 420149125
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 489530578,
+   "delta_hoodi": {
+    "total": 419319125,
+    "base_2780": -830000,
+    "calldata_mix_gas": 0,
+    "floor_7976": 0,
+    "execution": 420149125
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "governance batch execute (Gov Safe -> Timelock)",
+   "transactions": 1,
+   "calldataBytes": 16452,
+   "anvilGasUsed": 2211444,
+   "mainnet": 2224939,
+   "sepolia": 3471619,
+   "delta_sepolia": {
+    "total": 1246680,
+    "base_2780": -6000,
+    "calldata_mix_gas": -84,
+    "floor_7976": 0,
+    "execution": 1252764
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 3471655,
+   "delta_hoodi": {
+    "total": 1246716,
+    "base_2780": -6000,
+    "calldata_mix_gas": -48,
+    "floor_7976": 0,
+    "execution": 1252764
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "deposit",
+   "transactions": 1,
+   "calldataBytes": 8260,
+   "anvilGasUsed": 1018277,
+   "mainnet": 1026374,
+   "sepolia": 1485518,
+   "delta_sepolia": {
+    "total": 459144,
+    "base_2780": -6000,
+    "calldata_mix_gas": -24,
+    "floor_7976": 0,
+    "execution": 465168
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1485482,
+   "delta_hoodi": {
+    "total": 459108,
+    "base_2780": -6000,
+    "calldata_mix_gas": -60,
+    "floor_7976": 0,
+    "execution": 465168
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "private transfer",
+   "transactions": 1,
+   "calldataBytes": 9092,
+   "anvilGasUsed": 993339,
+   "mainnet": 1001436,
+   "sepolia": 1187996,
+   "delta_sepolia": {
+    "total": 186560,
+    "base_2780": -6000,
+    "calldata_mix_gas": 120,
+    "floor_7976": 0,
+    "execution": 192440
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1187828,
+   "delta_hoodi": {
+    "total": 186392,
+    "base_2780": -6000,
+    "calldata_mix_gas": -48,
+    "floor_7976": 0,
+    "execution": 192440
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "withdraw",
+   "transactions": 1,
+   "calldataBytes": 8868,
+   "anvilGasUsed": 985735,
+   "mainnet": 993832,
+   "sepolia": 1276348,
+   "delta_sepolia": {
+    "total": 282516,
+    "base_2780": -6000,
+    "calldata_mix_gas": 156,
+    "floor_7976": 0,
+    "execution": 288360
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1276264,
+   "delta_hoodi": {
+    "total": 282432,
+    "base_2780": -6000,
+    "calldata_mix_gas": 72,
+    "floor_7976": 0,
+    "execution": 288360
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "split",
+   "transactions": 1,
+   "calldataBytes": 8964,
+   "anvilGasUsed": 946760,
+   "mainnet": 954857,
+   "sepolia": 1060465,
+   "delta_sepolia": {
+    "total": 105608,
+    "base_2780": -6000,
+    "calldata_mix_gas": -12,
+    "floor_7976": 0,
+    "execution": 111620
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1060513,
+   "delta_hoodi": {
+    "total": 105656,
+    "base_2780": -6000,
+    "calldata_mix_gas": 36,
+    "floor_7976": 0,
+    "execution": 111620
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "join",
+   "transactions": 1,
+   "calldataBytes": 8772,
+   "anvilGasUsed": 1021333,
+   "mainnet": 1029430,
+   "sepolia": 1296750,
+   "delta_sepolia": {
+    "total": 267320,
+    "base_2780": -6000,
+    "calldata_mix_gas": 60,
+    "floor_7976": 0,
+    "execution": 273260
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1296822,
+   "delta_hoodi": {
+    "total": 267392,
+    "base_2780": -6000,
+    "calldata_mix_gas": 132,
+    "floor_7976": 0,
+    "execution": 273260
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "keystore register",
+   "transactions": 1,
+   "calldataBytes": 7556,
+   "anvilGasUsed": 796932,
+   "mainnet": 805029,
+   "sepolia": 894597,
+   "delta_sepolia": {
+    "total": 89568,
+    "base_2780": -6000,
+    "calldata_mix_gas": 48,
+    "floor_7976": 0,
+    "execution": 95520
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 894369,
+   "delta_hoodi": {
+    "total": 89340,
+    "base_2780": -6000,
+    "calldata_mix_gas": -180,
+    "floor_7976": 0,
+    "execution": 95520
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "deposit to a keystore account",
+   "transactions": 1,
+   "calldataBytes": 8260,
+   "anvilGasUsed": 885367,
+   "mainnet": 893464,
+   "sepolia": 919680,
+   "delta_sepolia": {
+    "total": 26216,
+    "base_2780": -6000,
+    "calldata_mix_gas": 48,
+    "floor_7976": 0,
+    "execution": 32168
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 919668,
+   "delta_hoodi": {
+    "total": 26204,
+    "base_2780": -6000,
+    "calldata_mix_gas": 36,
+    "floor_7976": 0,
+    "execution": 32168
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "keystore spend (withdraw by a keystore account)",
+   "transactions": 1,
+   "calldataBytes": 8868,
+   "anvilGasUsed": 994324,
+   "mainnet": 1002421,
+   "sepolia": 1204241,
+   "delta_sepolia": {
+    "total": 201820,
+    "base_2780": -6000,
+    "calldata_mix_gas": -120,
+    "floor_7976": 0,
+    "execution": 207940
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1204157,
+   "delta_hoodi": {
+    "total": 201736,
+    "base_2780": -6000,
+    "calldata_mix_gas": -204,
+    "floor_7976": 0,
+    "execution": 207940
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "keystore rotate schedule",
+   "transactions": 1,
+   "calldataBytes": 8132,
+   "anvilGasUsed": 825498,
+   "mainnet": 833595,
+   "sepolia": 923235,
+   "delta_sepolia": {
+    "total": 89640,
+    "base_2780": -6000,
+    "calldata_mix_gas": 120,
+    "floor_7976": 0,
+    "execution": 95520
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 923163,
+   "delta_hoodi": {
+    "total": 89568,
+    "base_2780": -6000,
+    "calldata_mix_gas": 48,
+    "floor_7976": 0,
+    "execution": 95520
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "posting escrow complete",
+   "transactions": 1,
+   "calldataBytes": 8420,
+   "anvilGasUsed": 883528,
+   "mainnet": 891625,
+   "sepolia": 908749,
+   "delta_sepolia": {
+    "total": 17124,
+    "base_2780": -6000,
+    "calldata_mix_gas": 24,
+    "floor_7976": 0,
+    "execution": 23100
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 908833,
+   "delta_hoodi": {
+    "total": 17208,
+    "base_2780": -6000,
+    "calldata_mix_gas": 108,
+    "floor_7976": 0,
+    "execution": 23100
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "Kage taker deposit",
+   "transactions": 1,
+   "calldataBytes": 8260,
+   "anvilGasUsed": 989967,
+   "mainnet": 998064,
+   "sepolia": 1126852,
+   "delta_sepolia": {
+    "total": 128788,
+    "base_2780": -6000,
+    "calldata_mix_gas": 0,
+    "floor_7976": 0,
+    "execution": 134788
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1126936,
+   "delta_hoodi": {
+    "total": 128872,
+    "base_2780": -6000,
+    "calldata_mix_gas": 84,
+    "floor_7976": 0,
+    "execution": 134788
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "Kage maker deposit",
+   "transactions": 1,
+   "calldataBytes": 8260,
+   "anvilGasUsed": 1054396,
+   "mainnet": 1062493,
+   "sepolia": 1419393,
+   "delta_sepolia": {
+    "total": 356900,
+    "base_2780": -6000,
+    "calldata_mix_gas": -48,
+    "floor_7976": 0,
+    "execution": 362948
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1419321,
+   "delta_hoodi": {
+    "total": 356828,
+    "base_2780": -6000,
+    "calldata_mix_gas": -120,
+    "floor_7976": 0,
+    "execution": 362948
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "Kage settleSwap",
+   "transactions": 1,
+   "calldataBytes": 12580,
+   "anvilGasUsed": 1299600,
+   "mainnet": 1307697,
+   "sepolia": 1508961,
+   "delta_sepolia": {
+    "total": 201264,
+    "base_2780": -6000,
+    "calldata_mix_gas": 24,
+    "floor_7976": 0,
+    "execution": 207240
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1509033,
+   "delta_hoodi": {
+    "total": 201336,
+    "base_2780": -6000,
+    "calldata_mix_gas": 96,
+    "floor_7976": 0,
+    "execution": 207240
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: deposit",
+   "transactions": 1,
+   "calldataBytes": 8260,
+   "anvilGasUsed": 1080041,
+   "mainnet": 1088138,
+   "sepolia": 1392686,
+   "delta_sepolia": {
+    "total": 304548,
+    "base_2780": -6000,
+    "calldata_mix_gas": -180,
+    "floor_7976": 0,
+    "execution": 310728
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1392770,
+   "delta_hoodi": {
+    "total": 304632,
+    "base_2780": -6000,
+    "calldata_mix_gas": -96,
+    "floor_7976": 0,
+    "execution": 310728
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: transfer",
+   "transactions": 1,
+   "calldataBytes": 9092,
+   "anvilGasUsed": 953938,
+   "mainnet": 962035,
+   "sepolia": 1067655,
+   "delta_sepolia": {
+    "total": 105620,
+    "base_2780": -6000,
+    "calldata_mix_gas": 0,
+    "floor_7976": 0,
+    "execution": 111620
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1067691,
+   "delta_hoodi": {
+    "total": 105656,
+    "base_2780": -6000,
+    "calldata_mix_gas": 36,
+    "floor_7976": 0,
+    "execution": 111620
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: split",
+   "transactions": 1,
+   "calldataBytes": 8964,
+   "anvilGasUsed": 970721,
+   "mainnet": 978818,
+   "sepolia": 1084254,
+   "delta_sepolia": {
+    "total": 105436,
+    "base_2780": -6000,
+    "calldata_mix_gas": -84,
+    "floor_7976": 0,
+    "execution": 111520
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1084266,
+   "delta_hoodi": {
+    "total": 105448,
+    "base_2780": -6000,
+    "calldata_mix_gas": -72,
+    "floor_7976": 0,
+    "execution": 111520
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: join",
+   "transactions": 1,
+   "calldataBytes": 8772,
+   "anvilGasUsed": 933426,
+   "mainnet": 941523,
+   "sepolia": 1127563,
+   "delta_sepolia": {
+    "total": 186040,
+    "base_2780": -6000,
+    "calldata_mix_gas": 0,
+    "floor_7976": 0,
+    "execution": 192040
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1127455,
+   "delta_hoodi": {
+    "total": 185932,
+    "base_2780": -6000,
+    "calldata_mix_gas": -108,
+    "floor_7976": 0,
+    "execution": 192040
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: withdraw",
+   "transactions": 1,
+   "calldataBytes": 8868,
+   "anvilGasUsed": 994910,
+   "mainnet": 1003007,
+   "sepolia": 1205031,
+   "delta_sepolia": {
+    "total": 202024,
+    "base_2780": -6000,
+    "calldata_mix_gas": 84,
+    "floor_7976": 0,
+    "execution": 207940
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1205055,
+   "delta_hoodi": {
+    "total": 202048,
+    "base_2780": -6000,
+    "calldata_mix_gas": 108,
+    "floor_7976": 0,
+    "execution": 207940
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: register account",
+   "transactions": 1,
+   "calldataBytes": 7556,
+   "anvilGasUsed": 796584,
+   "mainnet": 804681,
+   "sepolia": 894093,
+   "delta_sepolia": {
+    "total": 89412,
+    "base_2780": -6000,
+    "calldata_mix_gas": -108,
+    "floor_7976": 0,
+    "execution": 95520
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 894105,
+   "delta_hoodi": {
+    "total": 89424,
+    "base_2780": -6000,
+    "calldata_mix_gas": -96,
+    "floor_7976": 0,
+    "execution": 95520
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: deposit to the account",
+   "transactions": 1,
+   "calldataBytes": 8260,
+   "anvilGasUsed": 890947,
+   "mainnet": 899044,
+   "sepolia": 932004,
+   "delta_sepolia": {
+    "total": 32960,
+    "base_2780": -6000,
+    "calldata_mix_gas": -24,
+    "floor_7976": 0,
+    "execution": 38984
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 932028,
+   "delta_hoodi": {
+    "total": 32984,
+    "base_2780": -6000,
+    "calldata_mix_gas": 0,
+    "floor_7976": 0,
+    "execution": 38984
+   },
+   "floorBinds_hoodi": false
+  },
+  {
+   "flow": "warm pool, client: withdraw from the account",
+   "transactions": 1,
+   "calldataBytes": 8868,
+   "anvilGasUsed": 1023948,
+   "mainnet": 1032045,
+   "sepolia": 1153021,
+   "delta_sepolia": {
+    "total": 120976,
+    "base_2780": -6000,
+    "calldata_mix_gas": -144,
+    "floor_7976": 0,
+    "execution": 127120
+   },
+   "floorBinds_sepolia": false,
+   "hoodi": 1153117,
+   "delta_hoodi": {
+    "total": 121072,
+    "base_2780": -6000,
+    "calldata_mix_gas": -48,
+    "floor_7976": 0,
+    "execution": 127120
+   },
+   "floorBinds_hoodi": false
+  }
+ ]
+}

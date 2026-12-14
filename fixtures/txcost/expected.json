@@ -1,0 +1,12 @@
+[
+ {"dir": "mainnet", "hash": "0xa1043fe51b829bbcc6dacadc47edb3a59048547b80537ca8798f7dc6ccf1dcbb",
+  "note": "RAILGUN unshield (USDC), mainnet block 26598381",
+  "expect": {"calldataBytes": 1476, "zeroBytes": 766, "observed.rule": "prague", "observed.gas_used": 1132300,
+             "observed.intrinsic": 35424, "observed.floor": 57060, "observed.execution": 1096876,
+             "projected.floor": 109464, "projected.gas_used_min": 1126300}},
+ {"dir": "mainnet", "hash": "0xef314435eaaba3cfc220445213016420da6e5d9b6694002853ea38ac62881ac3",
+  "note": "Privacy Pools v2 deposit, mainnet block 26581577",
+  "expect": {"calldataBytes": 3108, "zeroBytes": 1728, "observed.rule": "prague", "observed.gas_used": 1155083,
+             "observed.intrinsic": 49992, "observed.floor": 93480, "observed.execution": 1105091,
+             "projected.floor": 213912, "projected.gas_used_min": 1149083}}
+]

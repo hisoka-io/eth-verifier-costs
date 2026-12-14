@@ -1,0 +1,27 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "method": "eth_simulateV1",
+ "params": [
+  {
+   "blockStateCalls": [
+    {
+     "calls": [
+      {
+       "from": "0x00000000000000000000000000000000c0ffee01",
+       "to": "0x00000000000000000000000000000000c0ffee03",
+       "gas": "0x1000000"
+      }
+     ],
+     "stateOverrides": {
+      "0x00000000000000000000000000000000c0ffee03": {
+       "code": "0x600160005500"
+      }
+     }
+    }
+   ],
+   "validation": false
+  },
+  "0xbc1d0a"
+ ]
+}

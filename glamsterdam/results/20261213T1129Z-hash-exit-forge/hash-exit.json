@@ -1,0 +1,86 @@
+{
+ "source": "Howl b17ae056 test/invariant/HashExit.t.sol, forge -vv",
+ "cases": [
+  {
+   "test": "test_gas_account_first_exit_depth20",
+   "case": "keystore-account owner, first exit, depth 20",
+   "calldataBytes": 3780,
+   "execution": 2313126,
+   "calldataGas": 53880,
+   "transactionEstimate": 2388006,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_account_first_exit_depth32",
+   "case": "keystore-account owner, first exit, depth 32",
+   "calldataBytes": 4164,
+   "execution": 2710928,
+   "calldataGas": 60072,
+   "transactionEstimate": 2792000,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_bound_payout_depth32",
+   "case": "group note, payout bound in R, depth 32",
+   "calldataBytes": 2020,
+   "execution": 2550074,
+   "calldataGas": 23920,
+   "transactionEstimate": 2594994,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_key_first_exit_depth20",
+   "case": "key owner, first exit of an address, depth 20",
+   "calldataBytes": 3780,
+   "execution": 2280237,
+   "calldataGas": 53124,
+   "transactionEstimate": 2354361,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_key_first_exit_depth32",
+   "case": "key owner, first exit of an address, depth 32",
+   "calldataBytes": 4164,
+   "execution": 2678039,
+   "calldataGas": 59220,
+   "transactionEstimate": 2758259,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_key_first_exit_worst_scalar_depth32",
+   "case": "key owner, first exit, scalar with 253 set bits, depth 32",
+   "calldataBytes": 4164,
+   "execution": 3119531,
+   "calldataGas": 59316,
+   "transactionEstimate": 3199847,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_key_later_note_depth20",
+   "case": "key owner, later note of the address, depth 20",
+   "calldataBytes": 1636,
+   "execution": 943788,
+   "calldataGas": 16600,
+   "transactionEstimate": 981388,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_key_later_note_depth32",
+   "case": "key owner, later note of the address, depth 32",
+   "calldataBytes": 2020,
+   "execution": 1340520,
+   "calldataGas": 22744,
+   "transactionEstimate": 1384264,
+   "arithmeticHolds": true
+  },
+  {
+   "test": "test_gas_partial_exit_and_release_depth32",
+   "case": "key owner, first exit, room for 40 percent, depth 32",
+   "calldataBytes": 4164,
+   "execution": 2692449,
+   "calldataGas": 59280,
+   "transactionEstimate": 2772729,
+   "arithmeticHolds": true
+  }
+ ]
+}

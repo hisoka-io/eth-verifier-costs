@@ -1,0 +1,65 @@
+{
+ "deposit": {
+  "flow": "flows: deposit",
+  "verifier": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+  "frameGasUsed": 653846,
+  "runtimeBytes": 16718,
+  "calldataBytes": 8132,
+  "runtimeSha256": "ccad631fdab73293df0af550ccc9ed8ffe342467cef0779ad5234d4d2541ace3",
+  "calldataSha256": "4fb2811cb60f16a2b64d8a72ca4a6c52c7cb71270d812eb4151b0ffede70369b"
+ },
+ "transfer": {
+  "flow": "flows: privateTransfer",
+  "verifier": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e",
+  "frameGasUsed": 674719,
+  "runtimeBytes": 16928,
+  "calldataBytes": 8964,
+  "runtimeSha256": "1080382e621f359bb2af4ab645dee4a40a1cef37b2b392a083678a92c549c326",
+  "calldataSha256": "0cda2c3f9f977e5ddbfb68140d1d4920d095946a36078928e3b2afc43a42f4b0"
+ },
+ "withdraw": {
+  "flow": "flows: withdraw",
+  "verifier": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+  "frameGasUsed": 673039,
+  "runtimeBytes": 16928,
+  "calldataBytes": 8708,
+  "runtimeSha256": "7d722673c1e11d19eaf9aae4c41c4512f3ec730ac3537ae72613d481fc410971",
+  "calldataSha256": "69b90541ebb074438d6b89cbdf6a24b3f1cb7822d224221578a7b2d576da9bf7"
+ },
+ "split": {
+  "flow": "flows: split",
+  "verifier": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+  "frameGasUsed": 673879,
+  "runtimeBytes": 16928,
+  "calldataBytes": 8836,
+  "runtimeSha256": "ae65c513a5806819d0342e8e5a60b671e40e617958efadda4edab2f782bf9f10",
+  "calldataSha256": "a82b8722e0934a74c4a5c9fead7c3685c5970e85057656f0b3ea1b0e013f9065"
+ },
+ "join": {
+  "flow": "flows: join",
+  "verifier": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
+  "frameGasUsed": 672619,
+  "runtimeBytes": 16929,
+  "calldataBytes": 8644,
+  "runtimeSha256": "eaa14d4bfd8bffc925d5e45ba48ba31c3968301b92c47aec717c091a0989437f",
+  "calldataSha256": "cbe764f1a91bb9368b490724ce7f44265b9d8318a5f1acf4f003b3336e6f401c"
+ },
+ "keystore-register": {
+  "flow": "flows: keystore register",
+  "verifier": "0x0b306bf915c4d645ff596e518faf3f9669b97016",
+  "frameGasUsed": 634664,
+  "runtimeBytes": 16313,
+  "calldataBytes": 7556,
+  "runtimeSha256": "a25c42363c09bda016a57d9892e0289b67c5aadff16d05004e9e18ffa9bbdd08",
+  "calldataSha256": "85f90cb71a208170c3d510f2c074d75b1aa1f5c57116013c2733531564c79bec"
+ },
+ "posting": {
+  "flow": "flows: completePosting",
+  "verifier": "0x9a676e781a523b5d0c0e43731313a708cb607508",
+  "frameGasUsed": 653426,
+  "runtimeBytes": 16718,
+  "calldataBytes": 8068,
+  "runtimeSha256": "42ea7be588b759d9f7f3ff2f20f9d0eab2b0a599dc0eb773139f3c9d110fae6b",
+  "calldataSha256": "6f90f5c5c8f7f93f0c35e38d61231151a522a3bfe4c82e26ee99c0b360b1d20f"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "method": "eth_getLogs",
+ "params": [
+  {
+   "address": "0x00000000000142412d89f92d9bb215f96cf8741d",
+   "fromBlock": "0x19611ce",
+   "toBlock": "0x19634f5"
+  }
+ ]
+}

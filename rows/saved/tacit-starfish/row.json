@@ -1,0 +1,287 @@
+{
+ "tag": "MEASURED",
+ "meta": {
+  "to": 26621173,
+  "window": 9000,
+  "count": 5,
+  "traced": true
+ },
+ "landedInWindow": 58,
+ "blocks": [
+  {
+   "land": "0xbf4b205aeaee6ebc6493d8cb78f283c6e034717d386fcac40588233a19d8201c",
+   "landBlock": 26620604,
+   "statement": "0xb3605662d285439f2488d1862e3293e1554b04832c7f5c958f8ebb3df25a5342",
+   "linkedByTrace": true,
+   "transactions": 4,
+   "gasUsed": 20471600,
+   "settleGas": 19974937,
+   "landGas": 496663,
+   "calldataBytes": 236912,
+   "glamsterdamProjected": 23121347,
+   "floorBinds": 1,
+   "perTx": [
+    {
+     "hash": "0x60d6d38f186e80d4d8e3d2e36a7c8c336cd4bf5c36eee83491b67f95d7090dce",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0x855c6b8a",
+     "gasUsed": 11647324,
+     "calldataBytes": 61188,
+     "execution": 10708528,
+     "floorBinds": false,
+     "glamsterdamProjected": 11641324
+    },
+    {
+     "hash": "0xf402bd1a2e3aaa409436982e397af1625babe885f372e2d50da5544605228c64",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 2981320,
+     "calldataBytes": 74884,
+     "execution": null,
+     "floorBinds": true,
+     "glamsterdamProjected": 4807576
+    },
+    {
+     "hash": "0xa99831e9bdd5b7035da7210057ad184ed3bd29dd991ac716410ec77cfab2eeba",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 5346293,
+     "calldataBytes": 96356,
+     "execution": 3826797,
+     "floorBinds": false,
+     "glamsterdamProjected": 6181784
+    },
+    {
+     "hash": "0xbf4b205aeaee6ebc6493d8cb78f283c6e034717d386fcac40588233a19d8201c",
+     "to": "0x0000000000000c9e1d42cbd694a1dd3715e22d83",
+     "selector": "0x37755a56",
+     "gasUsed": 496663,
+     "calldataBytes": 4484,
+     "execution": 418247,
+     "floorBinds": false,
+     "glamsterdamProjected": 490663
+    }
+   ]
+  },
+  {
+   "land": "0x81308cb5ba67415e32f8a98101a1bf51c83bc8ae84f991fd076d1d12d112ab50",
+   "landBlock": 26620724,
+   "statement": "0xbded8174e1506270dd83359be92602fb499300cf49fe656219329c6fe15dc89d",
+   "linkedByTrace": true,
+   "transactions": 4,
+   "gasUsed": 20459200,
+   "settleGas": 19992141,
+   "landGas": 467059,
+   "calldataBytes": 237168,
+   "glamsterdamProjected": 23128297,
+   "floorBinds": 1,
+   "perTx": [
+    {
+     "hash": "0x92f5638348af6bbb71e55b13c74ae626d9430eadf02bda2e7c6990c634183d58",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0x855c6b8a",
+     "gasUsed": 11657254,
+     "calldataBytes": 61188,
+     "execution": 10718686,
+     "floorBinds": false,
+     "glamsterdamProjected": 11651254
+    },
+    {
+     "hash": "0x1d7cdd224b906c398a30287ab41b5da703ff7dddf9466caff1ff67165bc5ddac",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 2986900,
+     "calldataBytes": 74980,
+     "execution": null,
+     "floorBinds": true,
+     "glamsterdamProjected": 4813720
+    },
+    {
+     "hash": "0x22c2435bc5e376be51da143bef13543ed4d7683837655b4fffcc2a549c42a154",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 5347987,
+     "calldataBytes": 96676,
+     "execution": 3823455,
+     "floorBinds": false,
+     "glamsterdamProjected": 6202264
+    },
+    {
+     "hash": "0x81308cb5ba67415e32f8a98101a1bf51c83bc8ae84f991fd076d1d12d112ab50",
+     "to": "0x0000000000000c9e1d42cbd694a1dd3715e22d83",
+     "selector": "0x37755a56",
+     "gasUsed": 467059,
+     "calldataBytes": 4324,
+     "execution": 390039,
+     "floorBinds": false,
+     "glamsterdamProjected": 461059
+    }
+   ]
+  },
+  {
+   "land": "0x41353d10a60ad15918d6942c0a2cfb845acad914b5e64a0184ca14cdc8e7cfc3",
+   "landBlock": 26620840,
+   "statement": "0x607f32afdad606effc9a2b956562635c2b40314d772fb58429aee6a02a683e2b",
+   "linkedByTrace": true,
+   "transactions": 4,
+   "gasUsed": 20461995,
+   "settleGas": 19994924,
+   "landGas": 467071,
+   "calldataBytes": 236176,
+   "glamsterdamProjected": 23066517,
+   "floorBinds": 1,
+   "perTx": [
+    {
+     "hash": "0x7ebc19fff9fd634afcca118185bdceea1dee8d902a060cc12e62ec023ffb1eff",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0x855c6b8a",
+     "gasUsed": 11658950,
+     "calldataBytes": 61188,
+     "execution": 10720346,
+     "floorBinds": false,
+     "glamsterdamProjected": 11652950
+    },
+    {
+     "hash": "0x05bce18fdc63888094c56fb92035bddd99311398be5e5dc87f2288953d16dc7c",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 2984050,
+     "calldataBytes": 74884,
+     "execution": null,
+     "floorBinds": true,
+     "glamsterdamProjected": 4807576
+    },
+    {
+     "hash": "0xe5a96c110b3352c2d9815cdae7984a6d91c63908f8e15a38cbf289ffdcbe7ea7",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 5351924,
+     "calldataBytes": 95780,
+     "execution": 3841536,
+     "floorBinds": false,
+     "glamsterdamProjected": 6144920
+    },
+    {
+     "hash": "0x41353d10a60ad15918d6942c0a2cfb845acad914b5e64a0184ca14cdc8e7cfc3",
+     "to": "0x0000000000000c9e1d42cbd694a1dd3715e22d83",
+     "selector": "0x37755a56",
+     "gasUsed": 467071,
+     "calldataBytes": 4324,
+     "execution": 390039,
+     "floorBinds": false,
+     "glamsterdamProjected": 461071
+    }
+   ]
+  },
+  {
+   "land": "0x9c375e63708a1e0703f5ac0b8d6cae132eab28a08e8abeffd72e26f77430ff0a",
+   "landBlock": 26621001,
+   "statement": "0xa2919b0227e3594412729b345b11333bb76ba69f27fb9c9b49f6ab3fc5dbcf5e",
+   "linkedByTrace": true,
+   "transactions": 4,
+   "gasUsed": 20469831,
+   "settleGas": 19977149,
+   "landGas": 492682,
+   "calldataBytes": 236112,
+   "glamsterdamProjected": 23072630,
+   "floorBinds": 1,
+   "perTx": [
+    {
+     "hash": "0x10535dfa87c8c731c9ecc9e5c19dfd3a526c5682507278b61094cee032547eca",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0x855c6b8a",
+     "gasUsed": 11649692,
+     "calldataBytes": 61188,
+     "execution": 10710800,
+     "floorBinds": false,
+     "glamsterdamProjected": 11643692
+    },
+    {
+     "hash": "0xf4a6162e26561025bd5e95dd4371230399d909421efb81feaaae3df40d6d4b97",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 2983860,
+     "calldataBytes": 74916,
+     "execution": null,
+     "floorBinds": true,
+     "glamsterdamProjected": 4809624
+    },
+    {
+     "hash": "0xc9b448e137ca64fdf406133bec1b0e3848bab5af454f9477356c92e0d6a7fc05",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 5343597,
+     "calldataBytes": 95588,
+     "execution": 3836425,
+     "floorBinds": false,
+     "glamsterdamProjected": 6132632
+    },
+    {
+     "hash": "0x9c375e63708a1e0703f5ac0b8d6cae132eab28a08e8abeffd72e26f77430ff0a",
+     "to": "0x0000000000000c9e1d42cbd694a1dd3715e22d83",
+     "selector": "0x37755a56",
+     "gasUsed": 492682,
+     "calldataBytes": 4420,
+     "execution": 415014,
+     "floorBinds": false,
+     "glamsterdamProjected": 486682
+    }
+   ]
+  },
+  {
+   "land": "0x3b8590d18bf0395390678e3ee605f17a5823cd6c972401c21237a2fff64f5ec8",
+   "landBlock": 26621173,
+   "statement": "0xd2a88f0a2d5cf182960634fe14cb18f3d3858a90fb9f57a9337c14eb769e9bfd",
+   "linkedByTrace": true,
+   "transactions": 4,
+   "gasUsed": 20492390,
+   "settleGas": 19995643,
+   "landGas": 496747,
+   "calldataBytes": 237200,
+   "glamsterdamProjected": 23138758,
+   "floorBinds": 1,
+   "perTx": [
+    {
+     "hash": "0x4bb9327529f8a63549201677c765c2c2d924ee42867a7c2123a149643f4a5a22",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0x855c6b8a",
+     "gasUsed": 11646219,
+     "calldataBytes": 61188,
+     "execution": 10707783,
+     "floorBinds": false,
+     "glamsterdamProjected": 11640219
+    },
+    {
+     "hash": "0xc3e829b864166be6f3543339c0c6bd85fd6bba4170f5b394094a22325e97a1d3",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 2999670,
+     "calldataBytes": 75300,
+     "execution": null,
+     "floorBinds": true,
+     "glamsterdamProjected": 4834200
+    },
+    {
+     "hash": "0x06f269d490d322ba702e1cbbcc5c1acda4f0d8e6e063f0ec939c79785d063ff1",
+     "to": "0x00000000000142412d89f92d9bb215f96cf8741d",
+     "selector": "0xe8281a1a",
+     "gasUsed": 5349754,
+     "calldataBytes": 96228,
+     "execution": 3832234,
+     "floorBinds": false,
+     "glamsterdamProjected": 6173592
+    },
+    {
+     "hash": "0x3b8590d18bf0395390678e3ee605f17a5823cd6c972401c21237a2fff64f5ec8",
+     "to": "0x0000000000000c9e1d42cbd694a1dd3715e22d83",
+     "selector": "0x37755a56",
+     "gasUsed": 496747,
+     "calldataBytes": 4484,
+     "execution": 418247,
+     "floorBinds": false,
+     "glamsterdamProjected": 490747
+    }
+   ]
+  }
+ ]
+}

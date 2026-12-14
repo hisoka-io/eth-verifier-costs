@@ -1,0 +1,151 @@
+{
+ "rows": [
+  {
+   "case": "key owner, exit of a new address, depth 20",
+   "calldataBytes": 3780,
+   "forgeEstimate": 2354361,
+   "osaka": 2406783,
+   "glamsterdam": 3113503,
+   "delta": 706720,
+   "base_2780": -6000,
+   "calldata_mix_gas": 60,
+   "state_8037": 783360,
+   "stateBytes": 512,
+   "regular": -70700,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  },
+  {
+   "case": "key owner, exit of a new address, depth 32",
+   "calldataBytes": 4164,
+   "forgeEstimate": 2758259,
+   "osaka": 2808645,
+   "glamsterdam": 3515269,
+   "delta": 706624,
+   "base_2780": -6000,
+   "calldata_mix_gas": -36,
+   "state_8037": 783360,
+   "stateBytes": 512,
+   "regular": -70700,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  },
+  {
+   "case": "key owner, exit of a new address, scalar with 253 set bits, depth 32",
+   "calldataBytes": 4164,
+   "forgeEstimate": 3199847,
+   "osaka": 3250113,
+   "glamsterdam": 3956761,
+   "delta": 706648,
+   "base_2780": -6000,
+   "calldata_mix_gas": -12,
+   "state_8037": 783360,
+   "stateBytes": 512,
+   "regular": -70700,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  },
+  {
+   "case": "key owner, later note of the address, depth 20",
+   "calldataBytes": 1636,
+   "forgeEstimate": 981388,
+   "osaka": 1020266,
+   "glamsterdam": 1118694,
+   "delta": 98428,
+   "base_2780": -6000,
+   "calldata_mix_gas": 24,
+   "state_8037": 97920,
+   "stateBytes": 64,
+   "regular": 6484,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  },
+  {
+   "case": "key owner, later note of the address, depth 32",
+   "calldataBytes": 2020,
+   "forgeEstimate": 1384264,
+   "osaka": 1422158,
+   "glamsterdam": 1520586,
+   "delta": 98428,
+   "base_2780": -6000,
+   "calldata_mix_gas": 24,
+   "state_8037": 97920,
+   "stateBytes": 64,
+   "regular": 6484,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  },
+  {
+   "case": "keystore-account owner, exit of a new address, depth 20",
+   "calldataBytes": 3780,
+   "forgeEstimate": 2388006,
+   "osaka": 2440339,
+   "glamsterdam": 3147071,
+   "delta": 706732,
+   "base_2780": -6000,
+   "calldata_mix_gas": 72,
+   "state_8037": 783360,
+   "stateBytes": 512,
+   "regular": -70700,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  },
+  {
+   "case": "keystore-account owner, exit of a new address, depth 32",
+   "calldataBytes": 4164,
+   "forgeEstimate": 2792000,
+   "osaka": 2842285,
+   "glamsterdam": 3548945,
+   "delta": 706660,
+   "base_2780": -6000,
+   "calldata_mix_gas": 0,
+   "state_8037": 783360,
+   "stateBytes": 512,
+   "regular": -70700,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  },
+  {
+   "case": "group note, payout bound, depth 32",
+   "calldataBytes": 2020,
+   "forgeEstimate": 2594994,
+   "osaka": 2647326,
+   "glamsterdam": 3265990,
+   "delta": 618664,
+   "base_2780": -6000,
+   "calldata_mix_gas": 24,
+   "state_8037": 685440,
+   "stateBytes": 448,
+   "regular": -60800,
+   "clients": [
+    "Geth",
+    "Nethermind",
+    "Geth"
+   ]
+  }
+ ],
+ "checks": {
+  "failures": []
+ }
+}

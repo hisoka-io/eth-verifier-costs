@@ -1,0 +1,8 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "method": "eth_getTransactionReceipt",
+ "params": [
+  "0x92f5638348af6bbb71e55b13c74ae626d9430eadf02bda2e7c6990c634183d58"
+ ]
+}

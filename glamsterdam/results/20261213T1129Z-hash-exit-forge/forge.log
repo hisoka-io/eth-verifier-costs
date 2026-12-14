@@ -1,0 +1,81 @@
+Compiling 119 files with Solc 0.8.28
+Solc 0.8.28 finished in 5.22s
+Compiler run successful!
+
+Ran 9 tests for test/invariant/HashExit.t.sol:HashExitTest
+[PASS] test_gas_account_first_exit_depth20() (gas: 9116469)
+Logs:
+  keystore-account owner, first exit, depth 20
+    calldata bytes 3780
+    execution gas 2313126
+    21000 + calldata gas 74880
+    transaction estimate 2388006
+
+[PASS] test_gas_account_first_exit_depth32() (gas: 10187714)
+Logs:
+  keystore-account owner, first exit, depth 32
+    calldata bytes 4164
+    execution gas 2710928
+    21000 + calldata gas 81072
+    transaction estimate 2792000
+
+[PASS] test_gas_bound_payout_depth32() (gas: 8898666)
+Logs:
+  group note, payout bound in R, depth 32
+    calldata bytes 2020
+    execution gas 2550074
+    21000 + calldata gas 44920
+    transaction estimate 2594994
+
+[PASS] test_gas_key_first_exit_depth20() (gas: 8923578)
+Logs:
+  key owner, first exit of an address, depth 20
+    calldata bytes 3780
+    execution gas 2280237
+    21000 + calldata gas 74124
+    transaction estimate 2354361
+
+[PASS] test_gas_key_first_exit_depth32() (gas: 9994663)
+Logs:
+  key owner, first exit of an address, depth 32
+    calldata bytes 4164
+    execution gas 2678039
+    21000 + calldata gas 80220
+    transaction estimate 2758259
+
+[PASS] test_gas_key_first_exit_worst_scalar_depth32() (gas: 10877640)
+Logs:
+  key owner, first exit, scalar with 253 set bits, depth 32
+    calldata bytes 4164
+    execution gas 3119531
+    21000 + calldata gas 80316
+    transaction estimate 3199847
+
+[PASS] test_gas_key_later_note_depth20() (gas: 11371167)
+Logs:
+  key owner, later note of the address, depth 20
+    calldata bytes 1636
+    execution gas 943788
+    21000 + calldata gas 37600
+    transaction estimate 981388
+
+[PASS] test_gas_key_later_note_depth32() (gas: 13254650)
+Logs:
+  key owner, later note of the address, depth 32
+    calldata bytes 2020
+    execution gas 1340520
+    21000 + calldata gas 43744
+    transaction estimate 1384264
+
+[PASS] test_gas_partial_exit_and_release_depth32() (gas: 10074283)
+Logs:
+  key owner, first exit, room for 40 percent, depth 32
+    calldata bytes 4164
+    execution gas 2692449
+    21000 + calldata gas 80280
+    transaction estimate 2772729
+  release of the owed rest (anyone) 40706
+
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 40.04ms (256.16ms CPU time)
+
+Ran 1 test suite in 40.85ms (40.04ms CPU time): 9 tests passed, 0 failed, 0 skipped (9 total tests)

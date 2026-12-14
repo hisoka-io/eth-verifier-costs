@@ -1,0 +1,73 @@
+{
+ "chainId": 1,
+ "network": "mainnet",
+ "block": 26620455,
+ "timestamp": 1797154295,
+ "blockGasLimit": 60000000,
+ "ruleByTimestamp": "prague",
+ "rows": [
+  {
+   "probe": "base",
+   "status": 1,
+   "gasUsed": 21000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-nonzero",
+   "status": 1,
+   "gasUsed": 61000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-zero",
+   "status": 1,
+   "gasUsed": 31000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-24576",
+   "status": 1,
+   "gasUsed": 4971740,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-24577",
+   "status": 0,
+   "gasUsed": 16777216,
+   "error": "EVM error: CreateContractSizeLimit",
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-65536",
+   "status": 0,
+   "gasUsed": 16777216,
+   "error": "EVM error: CreateContractSizeLimit",
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-65537",
+   "status": 0,
+   "gasUsed": 16777216,
+   "error": "EVM error: CreateContractSizeLimit",
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "sstore-fresh",
+   "status": 1,
+   "gasUsed": 43106,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "sstore-update",
+   "status": 1,
+   "gasUsed": 26006,
+   "error": null,
+   "gasLimitSent": 16777216
+  }
+ ]
+}

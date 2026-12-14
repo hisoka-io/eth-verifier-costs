@@ -1,0 +1,17 @@
+Licensed under either of
+
+ * Apache License, Version 2.0 (LICENSE-APACHE or http://www.apache.org/licenses/LICENSE-2.0)
+ * MIT license (LICENSE-MIT or http://opensource.org/licenses/MIT)
+
+at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this work, as
+defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+
+Files under fixtures/txcost/, rows/saved/ and probes/saved/ are JSON-RPC requests and responses with public Ethereum
+networks, transaction data copied from public chains and summaries of both; they carry no additional terms from this
+repository. The other files under fixtures/ and glamsterdam/bundles/ keep the licences that NOTICE lists for them.
+Files under rows/results/ and glamsterdam/results/ are simulation and trace output from public endpoints (over those
+bundles and fixtures, and over state dumped from Howl's hash exit suite) and that suite's forge output; they are under
+the licence above, and the contract bytecode and proof calldata inside their saved requests keep the licences that
+NOTICE lists for them.

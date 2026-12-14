@@ -1,0 +1,75 @@
+{
+ "chainId": 560048,
+ "network": "hoodi",
+ "block": 4204098,
+ "timestamp": 1797155652,
+ "blockGasLimit": 60000000,
+ "simulatedTime": null,
+ "ruleByTimestamp": "prague",
+ "client": "Geth/v10.0.0/drpc",
+ "rows": [
+  {
+   "probe": "base",
+   "status": 1,
+   "gasUsed": 21000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-nonzero",
+   "status": 1,
+   "gasUsed": 61000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-zero",
+   "status": 1,
+   "gasUsed": 31000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-24576",
+   "status": 1,
+   "gasUsed": 4971740,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-24577",
+   "status": 0,
+   "gasUsed": 16777216,
+   "error": "max code size exceeded: size 24577 limit 24576",
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-65536",
+   "status": 0,
+   "gasUsed": 16777216,
+   "error": "EVM error: CreateContractSizeLimit",
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-65537",
+   "status": 0,
+   "gasUsed": 16777216,
+   "error": "EVM error: CreateContractSizeLimit",
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "sstore-fresh",
+   "status": 1,
+   "gasUsed": 43106,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "sstore-update",
+   "status": 1,
+   "gasUsed": 26006,
+   "error": null,
+   "gasLimitSent": 16777216
+  }
+ ]
+}

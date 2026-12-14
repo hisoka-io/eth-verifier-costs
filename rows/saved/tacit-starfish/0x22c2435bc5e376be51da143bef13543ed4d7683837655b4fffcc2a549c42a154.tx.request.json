@@ -1,0 +1,8 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "method": "eth_getTransactionByHash",
+ "params": [
+  "0x22c2435bc5e376be51da143bef13543ed4d7683837655b4fffcc2a549c42a154"
+ ]
+}
