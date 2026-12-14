@@ -231,16 +231,19 @@ Notes per row:
   verifier's frame inside the flow, 21 of 21 (deposit 653,846, transfer 674,719, withdraw 673,039, split 673,879, join
   672,619, keystore register 634,664, posting 653,426). Glamsterdam changes only the base: 824,799 - 6,000 = 818,799.
 - The Groth16 rows run the verifier only, in a state override, honest proof returns true and a
-  proof with its last byte flipped returns false on all three networks; their keys come from a seeded setup and serve
-  measurement only. Sepolia's 349,481 equals 15,000 + 14,276 calldata + 320,205 execution. The verifier sources and
+  proof with its last byte flipped returns false on all three networks; their keys come from a single-party
+  circuit-specific setup that the lab's nbls draws from the OS random source, so they are measurement keys only (no
+  ceremony). Sepolia's 349,481 equals 15,000 + 14,276 calldata + 320,205 execution. The verifier sources and
   proofs ship in `fixtures/groth16-bls12-381/` (`src/`, `proofs/`); `rows/groth16_fixtures.py` rebuilds the calldata
   from the proofs offline and, given solc 0.8.30, the runtime bytecode from the sources, both byte for byte.
   These fixtures come from an earlier build of the lab's generator and circuit port (46,172 and 10,444 R1CS
-  constraints, READ from the Howl build record of that port, which the noir-groth16-bls12-381 lab quotes at its commit
-  c9d626e, RESULTS.md section 2). The lab repository noir-groth16-bls12-381 at commit fc7654e, with
-  46,170 and 10,442 constraints and its generator at that commit, reports 320,097 and 274,392 execution (READ, its
-  RESULTS.md), 108 gas below this repository's 320,205 and 274,500 in both rows. Its generator also changed the
-  SPDX header of the emitted verifiers from Apache-2.0 (these fixtures) to MIT OR Apache-2.0.
+  constraints, READ from the lab's internal build record of that port at Howl commit cb4a614). The lab repository
+  noir-groth16-bls12-381, published at commit acee1e7 (https://github.com/hisoka-io/noir-groth16-bls12-381), with
+  the rebuilt port's 46,170 and 10,442 constraints and its generator at that commit, reports 320,097 and 274,392
+  execution (READ, its RESULTS.md section 2, lines 101 and 102,
+  https://github.com/hisoka-io/noir-groth16-bls12-381/blob/acee1e77ba37ffa7e26e27d06a882894ace4e2a6/RESULTS.md#L101-L102),
+  108 gas below this repository's 320,205 and 274,500 in both rows. Its generator also changed the SPDX header of the
+  emitted verifiers from Apache-2.0 (these fixtures) to MIT OR Apache-2.0 (READ, its nbls/src/solidity.rs line 82).
 - RAILGUN: txcost on the receipt of `0xa1043fe5...1dcbb` (block 26,598,381): 1,132,300 = 35,424 intrinsic + 1,096,876
   execution; floor 57,060 does not bind. Its Glamsterdam figure holds execution constant, so it shows only the base and
   calldata change; storage writes would add EIP-8037 state gas as they do for Howl's flows.

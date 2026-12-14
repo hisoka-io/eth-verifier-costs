@@ -60,11 +60,13 @@ Sourcify; published figures from ZKsync (era-contracts), Tacit, ethereum/sol-whi
 on-chain receipts of RAILGUN, Privacy Pools (0xbow) and Tornado Cash; method ideas from EIP-7976's empirical
 analysis, ethereum/glamsterdam-gas-invariants and PyraVim/glamcheck. Full list with licences: [SOURCES.md](SOURCES.md).
 
-The Groth16 and Spartan + WHIR rows use verifiers from two companion labs, noir-groth16-bls12-381 and howl-whir-evm,
-whose publication is the next milestone; until then the copies here are the complete inputs of those rows. The
+The Groth16 rows use verifiers from the companion lab noir-groth16-bls12-381, published at commit acee1e7
+(https://github.com/hisoka-io/noir-groth16-bls12-381). The Spartan + WHIR rows use verifiers from the companion lab
+howl-whir-evm, whose publication is the next milestone; until then the copies here are the complete inputs of those
+rows. The
 Groth16/BLS12-381 row ships its verifier sources and proofs (`fixtures/groth16-bls12-381/`), from which
 `rows/groth16_fixtures.py` rebuilds the measured bytecode and calldata byte for byte; they come from an earlier build
-of the lab's generator, and the lab at fc7654e reports 320,097 and 274,392 for its build at that commit (RESULTS.md
+of the lab's generator, and the lab at acee1e7 reports 320,097 and 274,392 for its build at that commit (RESULTS.md
 section 3). The Spartan + WHIR rows ship the two `eth_simulateV1` requests that the WHIR lab (howl-whir-evm at
 56b2fcd) wrote with its `scripts/simulate.sh` (`fixtures/howl-whir-staged/`, sha256 in `SHA256SUMS`); they hold the
 verifier's creation bytecode and the proof calldata, and the Solidity source will be published with that lab. The

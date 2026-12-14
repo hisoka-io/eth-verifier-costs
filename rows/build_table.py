@@ -113,7 +113,7 @@ def main(argv: list[str]) -> int:
         by = {x["network"]: x for x in g16["rows"] if x["statement"] == stmt}
         rows.append({
             "id": f"groth16-bls12-381-{stmt}", "project": "Howl statement ported to Groth16 (Hisoka Groth16 lab)",
-            "tag": "MEASURED", "system": "Groth16 over BLS12-381 via EIP-2537 (seeded setup: measurement only)",
+            "tag": "MEASURED", "system": "Groth16 over BLS12-381 via EIP-2537 (single-party setup from OS randomness: measurement only)",
             "scope": f"verify() of one {stmt} proof, called directly (verifier only, {by['mainnet']['verifyExecution']:,} execution)",
             "calldataBytes": by["mainnet"]["calldataBytes"], "osaka": by["mainnet"]["gasUsed"],
             "glamsterdam": by["sepolia"]["gasUsed"], "glamsterdamHoodi": None,

@@ -2,8 +2,8 @@
 """Row: Howl's withdraw and deposit statements as Groth16 proofs on BLS12-381, verified through the EIP-2537 precompiles.
 
 Runs rows/verify_alone.py on fixtures/groth16-bls12-381/: runtime bytecode and verify() calldata from Hisoka's
-Groth16/BLS12-381 lab. The trusted setup of those keys was seeded with a fixed value, so the keys are for measurement
-only.
+Groth16/BLS12-381 lab. Those keys come from a single-party circuit-specific setup that the lab's nbls draws from the
+OS random source, so they are for measurement only (no ceremony).
 
 Usage: groth16_bls12_381.py --rpc <url> [--rpc <url> ...] --out <dir>
 """

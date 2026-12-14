@@ -36,7 +36,7 @@ Safe v1.4.1 runtime code (LGPL-3.0-only, Safe contracts by Safe Global):
   MIT OR Apache-2.0.
 
 Groth16/BLS12-381 verifier fixtures (fixtures/groth16-bls12-381/, Apache-2.0 per their SPDX headers; they come from
-an earlier build of the lab's generator, whose build at fc7654e emits MIT OR Apache-2.0 headers):
+an earlier build of the lab's generator, whose build at acee1e7 emits MIT OR Apache-2.0 headers):
 - src/: the two generated verifier contracts, with Howl's withdraw and deposit statements (Apache-2.0) ported to
   Groth16 over BLS12-381 by Hisoka's Groth16/BLS12-381 lab; proofs/: their proofs and public inputs. The hex files
   next to them are rebuilt from these byte for byte by rows/groth16_fixtures.py; sha256 in SHA256SUMS.
