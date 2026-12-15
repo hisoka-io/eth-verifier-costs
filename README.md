@@ -62,16 +62,16 @@ analysis, ethereum/glamsterdam-gas-invariants and PyraVim/glamcheck. Full list w
 
 The Groth16 rows use verifiers from the companion lab noir-groth16-bls12-381, published at commit acee1e7
 (https://github.com/hisoka-io/noir-groth16-bls12-381). The Spartan + WHIR rows use verifiers from the companion lab
-howl-whir-evm, whose publication is the next milestone; until then the copies here are the complete inputs of those
-rows. The
+howl-whir-evm, published as the folder `howl-whir-evm/` of hisoka-io/howl-research at commit f4122d2
+(https://github.com/hisoka-io/howl-research/blob/f4122d2d7a7af3e5b0eb4f204768ccb4ebc98445/howl-whir-evm). The
 Groth16/BLS12-381 row ships its verifier sources and proofs (`fixtures/groth16-bls12-381/`), from which
 `rows/groth16_fixtures.py` rebuilds the measured bytecode and calldata byte for byte; they come from an earlier build
 of the lab's generator, and the lab at acee1e7 reports 320,097 and 274,392 for its build at that commit (RESULTS.md
-section 3). The Spartan + WHIR rows ship the two `eth_simulateV1` requests that the WHIR lab (howl-whir-evm at
-56b2fcd) wrote with its `scripts/simulate.sh` (`fixtures/howl-whir-staged/`, sha256 in `SHA256SUMS`); they hold the
-verifier's creation bytecode and the proof calldata, and the Solidity source will be published with that lab. The
-lab's own later fresh-clone proofs land at 39,756,205 and 50,444,232 on Sepolia (Glamsterdam rules, against
-39,743,760 and 50,474,025 here); each proof carries different hints (RESULTS.md section 3 gives both fixtures).
+section 3). The Spartan + WHIR rows ship the two `eth_simulateV1` requests that an earlier development build of the WHIR
+lab wrote with its `scripts/simulate.sh` (`fixtures/howl-whir-staged/`, sha256 in `SHA256SUMS`); they hold the
+verifier's creation bytecode and the proof calldata. The lab at f4122d2 publishes the Solidity sources (`sol/`) and
+reports 39,705,413 and 50,464,775 on Sepolia for its own proofs (Glamsterdam rules, against 39,743,760 and 50,474,025
+here); each proof carries different hints (RESULTS.md section 3 gives both fixtures).
 
 Licence: MIT OR Apache-2.0 ([LICENSE](LICENSE)). The Safe v1.4.1 runtime code inside `glamsterdam/bundles/` stays
 under LGPL-3.0-only (texts and source pointer in [NOTICE](NOTICE)).

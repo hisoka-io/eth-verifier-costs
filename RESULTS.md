@@ -261,8 +261,10 @@ Notes per row:
   DERIVED: for the quintic row the EIP-7976 floor (15,000 + 64 x 54,660 = 3,513,240) binds (+18.2%); for the LeanVM
   terminal it does not (floor 6,353,816 below 10,660,368). Its runtime of 62,623 B is above EIP-170 and inside EIP-7954.
 - Howl as Spartan + WHIR (the Howl statement proved with ProveKit and verified in Solidity by the Hisoka WHIR lab,
-  repository howl-whir-evm at commit 56b2fcd, a companion lab whose publication is the next milestone; the two flows
-  its `scripts/simulate.sh` saved at that commit, `fixtures/howl-whir-staged/`, sha256 in `SHA256SUMS`):
+  howl-whir-evm, published as the folder `howl-whir-evm/` of hisoka-io/howl-research at commit f4122d2,
+  https://github.com/hisoka-io/howl-research/blob/f4122d2d7a7af3e5b0eb4f204768ccb4ebc98445/howl-whir-evm; the two
+  flows that an earlier development build of its `scripts/simulate.sh` saved, `fixtures/howl-whir-staged/`, sha256
+  in `SHA256SUMS`):
   `rows/whir_staged.py` replays each saved flow with read-only `eth_simulateV1` on top of each network's latest block.
   The openings contract and the staged verifier are created inside the simulation; the matrix data contracts ride as
   code overrides and their one-time creation is outside this row. Every call keeps its data byte for byte; the
@@ -273,15 +275,18 @@ Notes per row:
   Mainnet and Hoodi (both Osaka on 2026-12-13) agree to the gas. Sepolia (Glamsterdam) adds 323,814 to the transfer
   flow and 329,130 to the withdraw flow (DERIVED); the final verify() call costs exactly its calldata floor under both
   rules (54,390 and 78,744 for the transfer), which the offline check asserts. The one-time creates of the two
-  contracts cost 8,349,072 under Osaka and 58,854,332 under Glamsterdam for the transfer (EIP-8037 code deposit).
+  contracts cost 8,349,072 under Osaka and 58,854,332 under Glamsterdam for the transfer (EIP-8037 code deposit;
+  MEASURED here on the earlier build's init code). The lab at f4122d2 reports 5,120,972 and 3,235,851 under Osaka and
+  36,576,218 and 22,333,751 under Glamsterdam for the two transfer creates of its published build (READ,
+  howl-whir-evm/RESULTS.md lines 100 to 101 at f4122d2).
   These sums include the final verify() call. The two repositories use different proof fixtures: this row replays
-  the 56b2fcd proofs (transfer request sha256 929298ddfd02..., withdraw 9e141d5ec3b1...; proof transaction 115,460
-  and 115,172 B), where open and stages total 39,665,016 and 50,411,665 and verify() adds 78,744 and 62,360
-  (DERIVED: 39,743,760 and 50,474,025, equal to this row's Glamsterdam figures). howl-whir-evm at eb51b6b reports
-  39,756,205 and 50,444,232 including the verify call (READ, its RESULTS.md section 2, Sepolia block 12,329,739) from
-  a later fresh-clone proof (transfer request sha256 ad3e146248d1..., withdraw 534c91dd547c..., READ from that lab's
-  fresh-clone run files; proof transaction 115,748 and 114,564 B). Each fresh proof carries different hints, so the
-  flow total moves by proof (that repository's RESULTS.md section 2); full sha256 values in `SOURCES.md`.
+  the earlier build's proofs (transfer request sha256 929298ddfd02..., withdraw 9e141d5ec3b1...; proof transaction
+  115,460 and 115,172 B), where open and stages total 39,665,016 and 50,411,665 and verify() adds 78,744 and 62,360
+  (DERIVED: 39,743,760 and 50,474,025, equal to this row's Glamsterdam figures). howl-whir-evm at f4122d2 reports
+  39,705,413 and 50,464,775 including the verify call for its clone A proofs (READ, howl-whir-evm/RESULTS.md lines 59
+  to 66, Sepolia block 12,337,038; proof transaction 114,820 and 114,436 B), and records 50,474,025 for an
+  earlier-build withdraw proof that packs as this one does (READ, the same file, lines 77 to 81). Each fresh proof
+  carries different hints, so the flow total moves by proof; full sha256 values in `SOURCES.md`.
 - Tacit STARFISH, landed block: `rows/tacit_blocks.py` reads the TacitBlocksV2 contract's `Landed` events and the
   terminal verifier contract's `StateRecorded` and `StatementVerified` events over blocks 26,612,174 to 26,621,173
   (two saved `eth_getLogs` calls; contract addresses and ABIs from their source-verified Sourcify entries, read

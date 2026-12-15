@@ -42,8 +42,9 @@ an earlier build of the lab's generator, whose build at acee1e7 emits MIT OR Apa
   next to them are rebuilt from these byte for byte by rows/groth16_fixtures.py; sha256 in SHA256SUMS.
 
 Spartan + WHIR fixtures (fixtures/howl-whir-staged/; the creation bytecode is MIT, compiled from MIT Solidity sources):
-- saved eth_simulateV1 requests holding creation bytecode of a Solidity verifier from Hisoka's WHIR lab (repository
-  howl-whir-evm at commit 56b2fcd; a port of whir's verifier, whir MIT OR Apache-2.0, behind ProveKit's Spartan
+- saved eth_simulateV1 requests holding creation bytecode of a Solidity verifier from Hisoka's WHIR lab (howl-whir-evm,
+  published in hisoka-io/howl-research at commit f4122d2; the requests come from an earlier development build of the
+  lab; a port of whir's verifier, whir MIT OR Apache-2.0, behind ProveKit's Spartan
   front, ProveKit MIT) and proof calldata for Howl's transfer and withdraw circuits (Apache-2.0); sha256 in
   SHA256SUMS.
 
