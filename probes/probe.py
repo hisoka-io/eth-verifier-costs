@@ -12,7 +12,7 @@ Each probe is one simulated call from an unfunded sender with validation off, on
   sstore-fresh   SSTORE 0 -> 1 on a cold, empty slot                     20,000 + 2,100 vs EIP-8037/8038
   sstore-update  SSTORE 2 -> 1 on a cold, set slot                       2,900 + 2,100 vs EIP-8038
 
-Usage: probe.py --rpc <url> --out <dir> [--time <unix seconds>]
+Usage: probe.py --rpc <url> --out <dir> [--time <unix seconds>] [--block <number>]
 Writes <dir>/<probe>.request.json and .response.json, <dir>/head.*.json and <dir>/summary.json.
 """
 from __future__ import annotations
@@ -67,10 +67,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--rpc", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--time", type=int, help="simulate the probe block at this timestamp (default: the next block)")
+    ap.add_argument("--block", type=int, help="probe on top of this block (default: the latest)")
     a = ap.parse_args(argv)
     rpc = t.Rpc(a.rpc, a.out, None)
     chain_id = int(rpc.call("eth_chainId", [], "head.chainId"), 16)
-    head = rpc.call("eth_getBlockByNumber", ["latest", False], "head.block")
+    head = rpc.call("eth_getBlockByNumber", [hex(a.block) if a.block is not None else "latest", False], "head.block")
     number, ts, limit = int(head["number"], 16), int(head["timestamp"], 16), int(head["gasLimit"], 16)
     rule = t.rule_at(chain_id, a.time if a.time else ts)
     rows = []

@@ -144,10 +144,58 @@ plant results-table-cell RESULTS.md "1,205,055" "1,205,065" "${SAVED[@]}"
 
 # Prose figures outside the tables: each is rendered from the data by check_docs.py and compared verbatim.
 DOCS=(python3 -B scripts/check_docs.py)
-plant results-plants-count RESULTS.md "plants 40 errors" "plants 34 errors" "${DOCS[@]}"
+plant results-plants-count RESULTS.md "plants 54 errors" "plants 34 errors" "${DOCS[@]}"
 plant results-tacit-range RESULTS.md "+12.7% to +13.0%" "+12.7% to +13.1%" "${DOCS[@]}"
 plant readme-floor-bound README.md "1 of 160 replayed on Sepolia" "0 of 160 replayed on Sepolia" "${DOCS[@]}"
 plant results-later-note-pct RESULTS.md "+9.6% at depth 20" "+6.9% at depth 20" "${DOCS[@]}"
+
+# Hoodi under live Glamsterdam rules (2026-12-16, pinned to block 4,221,749).
+HL=$GR/20261216T0305Z-hoodi-live
+HD=$GR/20261216T0307Z-hoodi-live-drpc
+HGLAM=(python3 -B glamsterdam/check.py --table $GR/20261216T0305Z-hoodi-live-table $GR/20261213T1029Z-mainnet-full
+  $GR/20261213T1029Z-sepolia-full $HL $HD $GR/20261213T1029Z-hoodi-full)
+plant_cmd hoodi-live-raw-response "$HL/response.json.gz" \
+  "$PJ $HL/response.json.gz result.51.calls.0.gasUsed='\"0x126340\"'" "${HGLAM[@]}"
+plant_cmd hoodi-second-endpoint "$HD/response.json.gz $HD/replay.json" \
+  "$PJ $HD/response.json.gz result.51.calls.0.gasUsed='\"0x126340\"' &&
+   $PJ $HD/replay.json rows.131.gasUsed=1205056 rows.131.split.gas_used=1205056 rows.131.split.execution=1057804 rows.131.split.execution_max=1057804" \
+  "${HGLAM[@]}"
+plant_cmd hoodi-beyond-byte-mix "$HL/response.json.gz $HL/replay.json $HD/response.json.gz $HD/replay.json" \
+  "for d in $HL $HD; do $PJ \$d/response.json.gz result.51.calls.0.gasUsed='\"0x126340\"' &&
+   $PJ \$d/replay.json rows.131.gasUsed=1205056 rows.131.split.gas_used=1205056 rows.131.split.execution=1057804 rows.131.split.execution_max=1057804 || exit 1; done" \
+  python3 -B glamsterdam/check.py $GR/20261213T1029Z-mainnet-full $GR/20261213T1029Z-sepolia-full $HL $HD
+PROBES_H=(python3 -B probes/check.py probes/saved/20261216T0304Z-hoodi-glam-publicnode
+  probes/saved/20261216T0304Z-hoodi-glam-ethpandaops probes/saved/20261216T0304Z-hoodi-glam-drpc)
+plant_cmd hoodi-probe-raw probes/saved/20261216T0304Z-hoodi-glam-ethpandaops/sstore-fresh.response.json \
+  "$PJ probes/saved/20261216T0304Z-hoodi-glam-ethpandaops/sstore-fresh.response.json result.0.calls.0.gasUsed='\"0x1e863\"'" \
+  "${PROBES_H[@]}"
+UHH=rows/results/20261216T0308Z-howl-ultrahonk-hoodi
+plant_cmd hoodi-verify-alone-raw "$UHH/hoodi/withdraw-honest.response.json.gz" \
+  "$PJ $UHH/hoodi/withdraw-honest.response.json.gz result.0.calls.0.gasUsed='\"0xc7e70\"'" \
+  python3 -B rows/verify_alone.py --fixtures fixtures/howl-ultrahonk --check $UHH
+WHH=rows/results/20261216T0309Z-howl-whir-staged-hoodi
+plant_cmd hoodi-whir-raw "$WHH/hoodi/transfer-honest.response.json.gz" \
+  "$PJ $WHH/hoodi/transfer-honest.response.json.gz result.2.calls.0.gasUsed='\"0xf9f241\"'" \
+  python3 -B rows/whir_staged.py --check --out $WHH
+HITEM=(python3 -B glamsterdam/check_itemized.py --osaka $GR/20261213T1111Z-itemize-mainnet
+  --glam $GR/20261216T0321Z-itemize-hoodi --table $GR/20261216T0321Z-itemized-table-hoodi
+  --osaka-replay $GR/20261213T1029Z-mainnet-full --glam-replay $HL --alone rows/results/20261213T1121Z-howl-ultrahonk)
+plant_cmd hoodi-trace-counter "$GR/20261216T0321Z-itemize-hoodi/responses.json.gz" \
+  "$PJ $GR/20261216T0321Z-itemize-hoodi/responses.json.gz 92.result.regularGasUsed='\"0xf8d50\"'" "${HITEM[@]}"
+plant_cmd hoodi-pinned-block "$WHH/source.json" "$PJ $WHH/source.json block=4221750" "${DOCS[@]}"
+plant_cmd hoodi-whir-off-head "$WHH/hoodi/withdraw-tampered.response.json.gz" \
+  "$PJ $WHH/hoodi/withdraw-tampered.response.json.gz result.0.parentHash='\"0x0000000000000000000000000000000000000000000000000000000000000000\"'" "${DOCS[@]}"
+plant_cmd hoodi-whir-no-bal "$WHH/hoodi/transfer-honest.response.json.gz" \
+  "$PJ $WHH/hoodi/transfer-honest.response.json.gz result.3.blockAccessListHash=DELETE" "${DOCS[@]}"
+# Check 5 requires equal calldata length on every transaction, not only where the floor binds: a longer Hoodi row 131
+# (floor not binding) must fail with the length message itself.
+plant_cmd hoodi-calldata-length "$HL/replay.json" "$PJ $HL/replay.json rows.131.calldataBytes=8869" \
+  python3 -B glamsterdam/check.py $GR/20261213T1029Z-mainnet-full $GR/20261213T1029Z-sepolia-full $HL
+grep -q "differ in calldata length (8,868 and 8,869 bytes)" "$LOG/hoodi-calldata-length.red.log" ||
+  { echo "hoodi-calldata-length: red without the calldata length failure"; fails=$((fails + 1)); }
+plant_cmd hoodi-table-cell rows/TABLE.md "sed -i 's#| 818,799 | 818,799 |#| 818,799 | 818,798 |#' rows/TABLE.md" "${SAVED[@]}"
+plant hoodi-safe-signature-list RESULTS.md "(transactions 37, 84, 90," "(transactions 37, 85, 90," "${DOCS[@]}"
+plant_cmd hoodi-results-cell RESULTS.md "sed -i 's#| 39,743,760 | 39,743,760 |#| 39,743,760 | 39,743,761 |#' RESULTS.md" "${DOCS[@]}"
 
 echo "plant-check: $fails failures"
 [ "$fails" -eq 0 ]

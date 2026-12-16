@@ -16,6 +16,7 @@ NUMBER under the same block overrides; a batch whose probe does not return the o
 --tries times) and never used. The client that served each trace is recorded.
 
 Usage: itemize.py --rpc <url> --prestate <prestate.json.gz> --out <dir> [--replay <replay.json>] [--only <label text>]
+                  [--block <number>]   (the block whose state backs any account the overrides leave out; default latest)
 Writes <dir>/responses.json.gz, <dir>/itemized.json and <dir>/requests.json.gz. The saved requests carry, in place of
 each state override (about 1.5 MB of JSON), the sha256 of its canonical JSON; prestate.py rebuilds the same state from
 the committed bundle, and itemize.py --check-prestate confirms each hash before sending.
@@ -39,15 +40,15 @@ PROBE_ADDR = "0x00000000000000000000000000000000c0ffee04"
 PROBE_CODE = "0x426000524360205260406000f3"  # TIMESTAMP, NUMBER -> 64-byte return
 
 
-def traced(url: str, call: dict, cfg: dict, tries: int) -> tuple[dict, dict, str]:
+def traced(url: str, call: dict, cfg: dict, tries: int, at: str = "latest") -> tuple[dict, dict, str]:
     """One batch: client version, the trace, and a probe of the block overrides. Returns (request, response, client)."""
     bo = cfg["blockOverrides"]
     want = "0x" + int(bo["time"], 16).to_bytes(32, "big").hex() + int(bo["number"], 16).to_bytes(32, "big").hex()
     probe = {"from": call["from"], "to": PROBE_ADDR, "gas": "0x100000"}
     pcfg = {"tracer": "callTracer", "stateOverrides": {PROBE_ADDR: {"code": PROBE_CODE}}, "blockOverrides": bo}
     batch = [{"jsonrpc": "2.0", "id": 0, "method": "web3_clientVersion", "params": []},
-             {"jsonrpc": "2.0", "id": 1, "method": "debug_traceCall", "params": [call, "latest", cfg]},
-             {"jsonrpc": "2.0", "id": 2, "method": "debug_traceCall", "params": [probe, "latest", pcfg]}]
+             {"jsonrpc": "2.0", "id": 1, "method": "debug_traceCall", "params": [call, at, cfg]},
+             {"jsonrpc": "2.0", "id": 2, "method": "debug_traceCall", "params": [probe, at, pcfg]}]
     last = ""
     for attempt in range(tries):
         body = t.post_json(url, batch, timeout=300, tries=3)
@@ -143,6 +144,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--replay", help="replay.json of the same network's full eth_simulateV1 replay")
     ap.add_argument("--only", help="only transactions whose name contains this text")
     ap.add_argument("--gas", type=int, default=16_777_216, help="gas limit per call (default: EIP-7825 cap)")
+    ap.add_argument("--block", type=int, help="trace on top of this block (default: the latest)")
     ap.add_argument("--check-prestate", help="itemized.json of an earlier run: refuse if any state hash differs")
     ap.add_argument("--calls-only", action="store_true",
                     help="skip contract creations (some endpoints refuse a debug_traceCall without 'to')")
@@ -180,7 +182,7 @@ def main(argv: list[str]) -> int:
             sys.exit(f"{fl['name']}: rebuilt state hash {sh} differs from the saved {expected[fl['index']]}")
         earlier: list[dict] = []
         for attempt in range(a.attempts):
-            req, body, client = traced(a.rpc, call, cfg, a.tries)
+            req, body, client = traced(a.rpc, call, cfg, a.tries, hex(a.block) if a.block is not None else "latest")
             row = {"index": fl["index"], "name": fl["name"], "label": fl["label"], "step": fl["step"],
                    "stateSha256": sh, "client": client}
             row.update(trace_fields(body))

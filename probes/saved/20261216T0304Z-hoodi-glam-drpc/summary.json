@@ -1,0 +1,75 @@
+{
+ "chainId": 560048,
+ "network": "hoodi",
+ "block": 4221749,
+ "timestamp": 1797390228,
+ "blockGasLimit": 199999809,
+ "simulatedTime": null,
+ "ruleByTimestamp": "glamsterdam",
+ "client": "Geth/v10.0.0/drpc",
+ "rows": [
+  {
+   "probe": "base",
+   "status": 1,
+   "gasUsed": 15000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-nonzero",
+   "status": 1,
+   "gasUsed": 79000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "floor-zero",
+   "status": 1,
+   "gasUsed": 79000,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "create-24576",
+   "status": 1,
+   "gasUsed": 37817028,
+   "error": null,
+   "gasLimitSent": 198999809
+  },
+  {
+   "probe": "create-24577",
+   "status": 1,
+   "gasUsed": 37818582,
+   "error": null,
+   "gasLimitSent": 198999809
+  },
+  {
+   "probe": "create-65536",
+   "status": 1,
+   "gasUsed": 100504388,
+   "error": null,
+   "gasLimitSent": 198999809
+  },
+  {
+   "probe": "create-65537",
+   "status": 0,
+   "gasUsed": 198999809,
+   "error": "max code size exceeded: size 65537 limit 65536",
+   "gasLimitSent": 198999809
+  },
+  {
+   "probe": "sstore-fresh",
+   "status": 1,
+   "gasUsed": 125026,
+   "error": null,
+   "gasLimitSent": 16777216
+  },
+  {
+   "probe": "sstore-update",
+   "status": 1,
+   "gasUsed": 27106,
+   "error": null,
+   "gasLimitSent": 16777216
+  }
+ ]
+}

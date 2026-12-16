@@ -3,6 +3,12 @@
  "groth16": "rows/results/20261213T1127Z-groth16-bls12-381",
  "ultrahonk": "rows/results/20261213T1121Z-howl-ultrahonk",
  "whir": "rows/results/20261213T1151Z-howl-whir-staged",
+ "hoodi": {
+  "table": "glamsterdam/results/20261216T0305Z-hoodi-live-table",
+  "groth16": "rows/results/20261216T0309Z-groth16-bls12-381-hoodi",
+  "ultrahonk": "rows/results/20261216T0308Z-howl-ultrahonk-hoodi",
+  "whir": "rows/results/20261216T0309Z-howl-whir-staged-hoodi"
+ },
  "rows": [
   {
    "id": "howl-ultrahonk-withdraw",
@@ -14,6 +20,7 @@
    "osaka": 1003007,
    "glamsterdam": 1205031,
    "glamsterdamHoodi": 1205055,
+   "hoodiSource": "glamsterdam/results/20261216T0305Z-hoodi-live-table",
    "source": "glamsterdam/results/20261213T1029Z-full-table",
    "reproduce": "glamsterdam/replay.py (README, Glamsterdam per-flow)"
   },
@@ -27,6 +34,7 @@
    "osaka": 962035,
    "glamsterdam": 1067655,
    "glamsterdamHoodi": 1067691,
+   "hoodiSource": "glamsterdam/results/20261216T0305Z-hoodi-live-table",
    "source": "glamsterdam/results/20261213T1029Z-full-table",
    "reproduce": "glamsterdam/replay.py (README, Glamsterdam per-flow)"
   },
@@ -39,7 +47,8 @@
    "calldataBytes": 8708,
    "osaka": 824799,
    "glamsterdam": 818799,
-   "glamsterdamHoodi": null,
+   "glamsterdamHoodi": 818799,
+   "hoodiSource": "rows/results/20261216T0308Z-howl-ultrahonk-hoodi",
    "source": "rows/results/20261213T1121Z-howl-ultrahonk",
    "reproduce": "rows/verify_alone.py --fixtures fixtures/howl-ultrahonk"
   },
@@ -52,7 +61,8 @@
    "calldataBytes": 8964,
    "osaka": 831199,
    "glamsterdam": 825199,
-   "glamsterdamHoodi": null,
+   "glamsterdamHoodi": 825199,
+   "hoodiSource": "rows/results/20261216T0308Z-howl-ultrahonk-hoodi",
    "source": "rows/results/20261213T1121Z-howl-ultrahonk",
    "reproduce": "rows/verify_alone.py --fixtures fixtures/howl-ultrahonk"
   },
@@ -65,7 +75,8 @@
    "calldataBytes": 1220,
    "osaka": 355481,
    "glamsterdam": 349481,
-   "glamsterdamHoodi": null,
+   "glamsterdamHoodi": 349481,
+   "hoodiSource": "rows/results/20261216T0309Z-groth16-bls12-381-hoodi",
    "source": "rows/results/20261213T1127Z-groth16-bls12-381",
    "reproduce": "rows/groth16_bls12_381.py"
   },
@@ -78,7 +89,8 @@
    "calldataBytes": 1028,
    "osaka": 308156,
    "glamsterdam": 302156,
-   "glamsterdamHoodi": null,
+   "glamsterdamHoodi": 302156,
+   "hoodiSource": "rows/results/20261216T0309Z-groth16-bls12-381-hoodi",
    "source": "rows/results/20261213T1127Z-groth16-bls12-381",
    "reproduce": "rows/groth16_bls12_381.py"
   },
@@ -92,7 +104,8 @@
    "calldataBytes": 115460,
    "osaka": 39419946,
    "glamsterdam": 39743760,
-   "glamsterdamHoodi": null,
+   "glamsterdamHoodi": 39743760,
+   "hoodiSource": "rows/results/20261216T0309Z-howl-whir-staged-hoodi",
    "source": "rows/results/20261213T1151Z-howl-whir-staged",
    "reproduce": "rows/whir_staged.py --fixtures fixtures/howl-whir-staged"
   },
@@ -106,7 +119,8 @@
    "calldataBytes": 115172,
    "osaka": 50144895,
    "glamsterdam": 50474025,
-   "glamsterdamHoodi": null,
+   "glamsterdamHoodi": 50474025,
+   "hoodiSource": "rows/results/20261216T0309Z-howl-whir-staged-hoodi",
    "source": "rows/results/20261213T1151Z-howl-whir-staged",
    "reproduce": "rows/whir_staged.py --fixtures fixtures/howl-whir-staged"
   },

@@ -1,0 +1,165 @@
+{
+ "tag": "MEASURED",
+ "rows": [
+  {
+   "network": "hoodi",
+   "rule": "glamsterdam",
+   "block": 4221750,
+   "circuit": "transfer",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 4,
+   "verifyGas": 39743760,
+   "proofCalldataBytes": 115460,
+   "createGas": 58854332,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 36520569,
+     "status": "0x1",
+     "intrinsic": 379274,
+     "floor": 1548480,
+     "execution": 36141295,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 22333763,
+     "status": "0x1",
+     "intrinsic": 280050,
+     "floor": 1183296,
+     "execution": 22053713,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115460,
+     "gasUsed": 16380480,
+     "status": "0x1",
+     "intrinsic": 1850864,
+     "floor": 7404440,
+     "execution": 14529616,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15988669,
+     "status": "0x1",
+     "intrinsic": 34988,
+     "floor": 105368,
+     "execution": 15953681,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 7295867,
+     "status": "0x1",
+     "intrinsic": 34988,
+     "floor": 105368,
+     "execution": 7260879,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 996,
+     "gasUsed": 78744,
+     "status": "0x1",
+     "intrinsic": 28356,
+     "floor": 78744,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  },
+  {
+   "network": "hoodi",
+   "rule": "glamsterdam",
+   "block": 4221750,
+   "circuit": "withdraw",
+   "allStatusOk": true,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "verifyTransactions": 5,
+   "verifyGas": 50474025,
+   "proofCalldataBytes": 115172,
+   "createGas": 58875817,
+   "perTx": [
+    {
+     "to": null,
+     "calldataBytes": 23820,
+     "gasUsed": 36520569,
+     "status": "0x1",
+     "intrinsic": 379274,
+     "floor": 1548480,
+     "execution": 36141295,
+     "floorBinds": false
+    },
+    {
+     "to": null,
+     "calldataBytes": 18114,
+     "gasUsed": 22355248,
+     "status": "0x1",
+     "intrinsic": 280062,
+     "floor": 1183296,
+     "execution": 22075186,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 115172,
+     "gasUsed": 12987685,
+     "status": "0x1",
+     "intrinsic": 1846424,
+     "floor": 7386008,
+     "execution": 11141261,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 15725139,
+     "status": "0x1",
+     "intrinsic": 34952,
+     "floor": 105368,
+     "execution": 15690187,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 16410486,
+     "status": "0x1",
+     "intrinsic": 34952,
+     "floor": 105368,
+     "execution": 16375534,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 1412,
+     "gasUsed": 5288355,
+     "status": "0x1",
+     "intrinsic": 34952,
+     "floor": 105368,
+     "execution": 5253403,
+     "floorBinds": false
+    },
+    {
+     "to": "0x2387b3383E89c164781d173B7Aa14d9c46eD2642",
+     "calldataBytes": 740,
+     "gasUsed": 62360,
+     "status": "0x1",
+     "intrinsic": 23396,
+     "floor": 62360,
+     "execution": null,
+     "floorBinds": true
+    }
+   ]
+  }
+ ]
+}

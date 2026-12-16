@@ -9,7 +9,7 @@ override, sets fees from the endpoint's head and replays the flow on top of `lat
 with one byte of the proof flipped, which must not end in verify() returning true. Offline, the final verify()
 call must cost exactly its calldata floor under the block's rules (it reads a stored record; the floor binds). Nothing is signed or sent.
 
-Usage: whir_staged.py --fixtures <dir> --rpc <url> [--rpc <url> ...] --out <dir>
+Usage: whir_staged.py --fixtures <dir> --rpc <url> [--rpc <url> ...] --out <dir> [--block <number>]
        whir_staged.py --check --out <dir>     (offline: re-derive row.json from the saved data and compare)
 Reads <dir>/<circuit>.simulate-request.json.gz; writes <out>/<network>/<circuit>-{honest,tampered}.{request,response}
 .json.gz and <out>/row.json.
@@ -42,7 +42,7 @@ def proof_call_index(blocks: list[dict]) -> int:
     return max(sizes)[1]
 
 
-def request_for(blocks: list[dict], base_fee: int, tamper: bool, capped: bool) -> dict:
+def request_for(blocks: list[dict], base_fee: int, tamper: bool, capped: bool, at: str = "latest") -> dict:
     sender = blocks[0]["calls"][0]["from"]
     out = []
     proof_i = proof_call_index(blocks)
@@ -63,7 +63,7 @@ def request_for(blocks: list[dict], base_fee: int, tamper: bool, capped: bool) -
             nb["stateOverrides"] = so
         out.append(nb)
     return {"jsonrpc": "2.0", "id": 1, "method": "eth_simulateV1",
-            "params": [{"blockStateCalls": out, "validation": True}, "latest"]}
+            "params": [{"blockStateCalls": out, "validation": True}, at]}
 
 
 def save(path: str, body: dict) -> None:
@@ -71,7 +71,7 @@ def save(path: str, body: dict) -> None:
         json.dump(body, f)
 
 
-def fetch(fixtures: str, urls: list[str], out: str) -> None:
+def fetch(fixtures: str, urls: list[str], out: str, block: int | None = None) -> None:
     flows = sorted(glob.glob(os.path.join(fixtures, "*.simulate-request.json.gz")))
     if not flows:
         raise SystemExit(f"no *.simulate-request.json.gz fixtures in {fixtures}")
@@ -84,9 +84,10 @@ def fetch(fixtures: str, urls: list[str], out: str) -> None:
             blocks = load_flow(path)
             for kind in ("honest", "tampered"):
                 head = t.post_json(url, {"jsonrpc": "2.0", "id": 1, "method": "eth_getBlockByNumber",
-                                         "params": ["latest", False]})["result"]
+                                         "params": [hex(block) if block is not None else "latest", False]})["result"]
                 capped = t.rule_at(chain, int(head["timestamp"], 16)) != "glamsterdam"
-                req = request_for(blocks, int(head["baseFeePerGas"], 16), kind == "tampered", capped)
+                req = request_for(blocks, int(head["baseFeePerGas"], 16), kind == "tampered", capped,
+                                  head["number"] if block is not None else "latest")
                 body = t.post_json(url, req, timeout=300)
                 save(os.path.join(out, net, f"{circuit}-{kind}.request.json.gz"), req)
                 save(os.path.join(out, net, f"{circuit}-{kind}.response.json.gz"), body)
@@ -160,11 +161,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--rpc", action="append", default=[])
     ap.add_argument("--out", required=True)
     ap.add_argument("--check", action="store_true", help="offline: re-derive row.json from saved data and compare")
+    ap.add_argument("--block", type=int, help="replay on top of this block (default: the latest)")
     a = ap.parse_args(argv)
     if not a.check:
         if not a.fixtures or not a.rpc:
             ap.error("--fixtures and --rpc are required unless --check")
-        fetch(a.fixtures, a.rpc, a.out)
+        fetch(a.fixtures, a.rpc, a.out, a.block)
     rows, failed = analyse(a.out)
     report(rows)
     doc = {"tag": "MEASURED", "rows": rows}

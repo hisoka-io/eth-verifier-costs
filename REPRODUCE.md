@@ -10,16 +10,18 @@ bundles additionally needs the toolchain in section 4.
 ```
 python3 -B -m unittest discover -s txcost -v           # 12 known-answer tests, incl. two saved mainnet receipts
 bash scripts/check-saved.sh                             # all checks below, and a rebuild of rows/TABLE.md
-bash scripts/plant-check.sh                             # 40 planted errors: each red, restored by sha256, green
+bash scripts/plant-check.sh                             # 54 planted errors: each red, restored by sha256, green
 ```
-`check-saved.sh` runs, on the saved data only: `probes/check.py` (45 probe rows, each summary rebuilt from the raw
-responses, against the EIP derivations), `glamsterdam/check.py --table` (the three full replays, each replay.json
-rebuilt from its raw request and response and the committed bundle; the per-flow table rebuilt),
-`glamsterdam/check_itemized.py` (per-flow traces rebuilt from the raw responses, verifier frames, the verifier-alone
-rows, MODEXP repricing; the itemized table rebuilt), `glamsterdam/hash_exit_itemized.py` and `hash_exit_table.py` (the
+`check-saved.sh` runs, on the saved data only: `probes/check.py` (72 probe rows, each summary rebuilt from the raw
+responses, against the EIP derivations), `glamsterdam/check.py --table` (the three full replays of 2026-12-13 and,
+in a second run, the two live Hoodi replays of 2026-12-16, each replay.json rebuilt from its raw request and response
+and the committed bundle; the per-flow tables rebuilt), `glamsterdam/check_itemized.py` (per-flow traces on Sepolia
+and on live Hoodi rebuilt from the raw responses, verifier frames, the verifier-alone rows, MODEXP repricing; the
+itemized tables rebuilt), `glamsterdam/hash_exit_itemized.py` and `hash_exit_table.py` (the
 hash exit, rebuilt from the raw traces and the forge log), `rows/groth16_fixtures.py` (the Groth16 verify() calldata
 rebuilt from the saved proofs), `rows/verify_alone.py --check` (the UltraHonk and Groth16
-verifier-alone rows rebuilt from their raw responses), `rows/whir_staged.py --check` (the staged WHIR flows),
+verifier-alone rows rebuilt from their raw responses, the 2026-12-13 runs and the Hoodi runs of 2026-12-16),
+`rows/whir_staged.py --check` (the staged WHIR flows, both dates),
 `rows/tacit_blocks.py --replay` (Tacit's landed blocks), `rows/build_table.py` (whose output must equal the committed
 table; it also re-derives the Tornado and Privacy Pools selection and block range from the saved `eth_getLogs`) and
 `scripts/check_docs.py` (every table row and headline number of README and RESULTS rendered from the data).
@@ -34,18 +36,33 @@ python3 -B glamsterdam/itemize_table.py --osaka glamsterdam/results/$I-itemize-m
   --glam glamsterdam/results/$I-itemize-sepolia --osaka-replay glamsterdam/results/$D-mainnet-full \
   --glam-replay glamsterdam/results/$D-sepolia-full --out runs/itemized
 ```
+The Hoodi runs under live Glamsterdam rules (2026-12-16, pinned to Hoodi block 4,221,749) rebuild the same way:
+```
+H=glamsterdam/results/20261216T0305Z-hoodi-live; HI=glamsterdam/results/20261216T0321Z-itemize-hoodi
+python3 -B glamsterdam/table.py --base glamsterdam/results/$D-mainnet-full \
+  --glam glamsterdam/results/$D-sepolia-full --glam $H --out runs/table-hoodi-live
+python3 -B glamsterdam/itemize_table.py --osaka glamsterdam/results/$I-itemize-mainnet --glam $HI \
+  --osaka-replay glamsterdam/results/$D-mainnet-full --glam-replay $H --out runs/itemized-hoodi
+```
+`check-saved.sh` compares both with `glamsterdam/results/20261216T0305Z-hoodi-live-table` and
+`20261216T0321Z-itemized-table-hoodi`, and `glamsterdam/check.py` also requires the second Hoodi replay (drpc) and
+the 2026-12-13 Hoodi replay to equal the live one transaction by transaction, and Hoodi and Sepolia to differ only by
+the calldata byte mix (its checks 5 and 6).
 
 ## 2. Live probes (a minute)
 
 ```
 python3 probes/probe.py --rpc https://ethereum-rpc.publicnode.com --out runs/probes-mainnet
 python3 probes/probe.py --rpc https://ethereum-sepolia-rpc.publicnode.com --out runs/probes-sepolia
-python3 probes/probe.py --rpc https://ethereum-hoodi-rpc.publicnode.com --out runs/probes-hoodi
-python3 probes/probe.py --rpc https://hoodi.drpc.org --time 1797361944 --out runs/probes-hoodi-at-fork
+for u in https://ethereum-hoodi-rpc.publicnode.com https://rpc.hoodi.ethpandaops.io https://hoodi.drpc.org; do
+  python3 probes/probe.py --rpc $u --block <a recent Hoodi block> --out runs/probes-hoodi-$(echo $u | cut -d/ -f3)
+done
 python3 probes/check.py runs/probes-*/
 ```
-The `--time` run simulates a block at Hoodi's Glamsterdam activation second; it shows Glamsterdam prices only on an
-endpoint whose client has the schedule (drpc and ethpandaops did on 2026-12-13; publicnode's Hoodi did not).
+`--block` pins the probes to one block (default: the latest); every Hoodi run of 2026-12-16 used block 4,221,749.
+Glamsterdam is live on Hoodi since 2026-12-15 19:12:24 UTC, so a plain run there now shows Glamsterdam prices. The
+2026-12-13 runs, taken before the fork, are saved too: Osaka at the head and, through drpc, a block stamped at the
+activation second (`--time 1797361944`, `probes/saved/20261213T0954Z-hoodi-drpc-at-fork`).
 
 ## 3. Live replays of the saved Howl bundles (a few minutes, estimated)
 
@@ -60,6 +77,8 @@ python3 glamsterdam/replay.py --rpc https://rpc.sepolia.ethpandaops.io --bundle 
 python3 glamsterdam/replay.py --rpc https://rpc.hoodi.ethpandaops.io --bundle runs/hoodi-bundle.json --out runs/hoodi
 python3 glamsterdam/check.py runs/mainnet runs/sepolia runs/hoodi
 ```
+`--block <number>` replays on top of a given block in place of the latest; the saved Hoodi replays of 2026-12-16 used
+`--block 4221749` on ethpandaops and on drpc (both accepted the full request and its gas on that day).
 `replay.py` exits 1 here because of the one known revert (`revealFreeze`, RESULTS section 5); `check.py` accepts that
 one by name and nothing else. Add `--upto "Kage settleSwap"` for the 80-transaction prefix. Endpoint notes from
 2026-12-13: the endpoints above accepted the full replays. Another endpoint needs a request body limit above the
@@ -86,6 +105,13 @@ python3 glamsterdam/itemize.py --rpc https://eth.drpc.org --calls-only --prestat
 python3 glamsterdam/itemize.py --rpc https://rpc.sepolia.ethpandaops.io --gas 150000000 \
   --prestate runs/prestate-sepolia/prestate.json.gz --replay glamsterdam/results/$D-sepolia-full/replay.json \
   --check-prestate glamsterdam/results/$I-itemize-sepolia/itemized.json --out runs/itemize-sepolia
+```
+For Hoodi under its live Glamsterdam rules (2026-12-16; the ethpandaops endpoint served Geth, Besu and reth):
+```
+python3 glamsterdam/prestate.py --bundle glamsterdam/bundles/hoodi.json.gz --port 31712 --out runs/prestate-hoodi
+python3 glamsterdam/itemize.py --rpc https://rpc.hoodi.ethpandaops.io --gas 150000000 --block 4221749 \
+  --prestate runs/prestate-hoodi/prestate.json.gz --replay glamsterdam/results/20261216T0305Z-hoodi-live/replay.json \
+  --out runs/itemize-hoodi
 ```
 The Sepolia endpoint rotates between clients (reth, Nethermind, ethrex, Geth and others were seen on 2026-12-13);
 the client of each trace is recorded. The bundles' clock starts at 2027-02-01, so these run until that date.
@@ -127,8 +153,19 @@ python3 rows/build_table.py --groth16 runs/g16 --ultrahonk runs/uh --whir runs/w
 ```
 The staged WHIR flows send 1.1 to 1.4 MB per request; the endpoints above accepted them on 2026-12-13. Expected: each
 network prints `honest True tampered rejected True`; mainnet prints 39,419,946 (transfer) and 50,144,895 (withdraw),
-as Hoodi did under Osaka on 2026-12-13. Glamsterdam rules apply on Hoodi from 2026-12-15 19:12:24 UTC (EIP-7773);
-from then the expected Hoodi figures are Sepolia's 39,743,760 and 50,474,025 (INFERRED from the Sepolia run).
+as Hoodi did under Osaka on 2026-12-13. Under its live Glamsterdam rules Hoodi printed Sepolia's 39,743,760 and
+50,474,025 on 2026-12-16 (MEASURED). The Hoodi verifier runs of that day, saved with a `-hoodi` suffix and read by
+`build_table.py` for the table's Hoodi column, were:
+```
+B=4221749
+python3 rows/verify_alone.py --fixtures fixtures/howl-ultrahonk --row howl-ultrahonk \
+  --rpc https://ethereum-hoodi-rpc.publicnode.com --block $B --out runs/uh-hoodi
+python3 rows/groth16_bls12_381.py --rpc https://ethereum-hoodi-rpc.publicnode.com --block $B --out runs/g16-hoodi
+python3 rows/whir_staged.py --fixtures fixtures/howl-whir-staged --rpc https://rpc.hoodi.ethpandaops.io --block $B \
+  --out runs/whir-hoodi
+```
+publicnode serves the state of recent blocks (on 2026-12-16 it answered a block about 300 back with a historical-state
+error), so pin a block close to the head for it.
 `tacit_blocks.py` picks the latest landings at the block you name, so its totals are new transactions each time;
 on 2026-12-13 they were 20,459,200 to 20,492,390 per landed block. `build_table.py` reads Tacit's committed saved
 run (`rows/saved/tacit-starfish`); point a copy there to rebuild with a new run.

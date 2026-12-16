@@ -10,6 +10,12 @@ Usage: check.py [--table <committed per-flow table dir>] <mainnet replay dir> <g
      (21,000 + 32,000 -> 12,000 + 12,000), counted independently from the replay rows
   3. the Glamsterdam execution change of each flow is identical on every Glamsterdam network (Sepolia, Hoodi)
   4. with --table: the per-flow table rebuilt from the replays equals the committed per-flow.json and per-flow.md
+  5. per transaction, across the Glamsterdam networks: calldata length is identical for every transaction, execution
+     (gasUsed minus intrinsic gas) is identical where the floor does not bind, and gasUsed is identical where it
+     binds; so gasUsed differs only by the bundles' calldata byte mix (same length, different zero and non-zero bytes
+     in chain-bound proofs, Safe owner signatures and deploy data)
+  6. a further replay of a network already given (another block, endpoint or client) equals the first one in status
+     and gasUsed for every transaction; the table and checks 2, 3 and 5 use the first replay of each network
 """
 from __future__ import annotations
 
@@ -80,7 +86,8 @@ def main(argv: list[str]) -> int:
     if len(a.dirs) < 2:
         sys.exit("usage: check.py [--table <dir>] <mainnet replay dir> <glamsterdam replay dir>...")
     dirs = a.dirs
-    base, glams = dirs[0], dirs[1:]
+    base = dirs[0]
+    glams, repeats, seen = [], [], {}
     fails = []
     loaded = {}
     for d in dirs:
@@ -95,6 +102,47 @@ def main(argv: list[str]) -> int:
         bad = [x for x in r["rows"] if x["status"] != 1 and (x["label"] or "") not in ALLOWED_REVERTS]
         if bad:
             fails.append(f"{r['network']}: {len(bad)} transactions not status 1")
+        if d == base:
+            continue
+        if r["network"] in seen:
+            repeats.append((seen[r["network"]], d))
+        else:
+            seen[r["network"]] = d
+            glams.append(d)
+    for first, again in repeats:
+        a_rows, b_rows = loaded[first]["rows"], loaded[again]["rows"]
+        diff = [i for i, (x, y) in enumerate(zip(a_rows, b_rows))
+                if (x["status"], x["gasUsed"]) != (y["status"], y["gasUsed"])]
+        if len(a_rows) != len(b_rows) or diff:
+            fails.append(f"{again}: differs from {first} in {len(diff)} transactions (first {diff[:5]})")
+        print(f"6. {loaded[again]['network']} base {loaded[again]['baseBlock']} equals base {loaded[first]['baseBlock']} "
+              f"in {len(a_rows) - len(diff)} of {len(a_rows)} transactions (status and gasUsed)")
+    for i, ga in enumerate(glams):
+        for gb in glams[i + 1:]:
+            ra, rb = loaded[ga]["rows"], loaded[gb]["rows"]
+            same_len = same_ex = same_floor = 0
+            for k, (x, y) in enumerate(zip(ra, rb)):
+                if x["calldataBytes"] != y["calldataBytes"]:
+                    fails.append(f"transaction {k} ({x['label'] or x['step']}): {loaded[ga]['network']} and "
+                                 f"{loaded[gb]['network']} differ in calldata length ({x['calldataBytes']:,} and "
+                                 f"{y['calldataBytes']:,} bytes)")
+                else:
+                    same_len += 1
+                if x["split"]["floor_binds"] or y["split"]["floor_binds"]:
+                    ok = x["gasUsed"] == y["gasUsed"]
+                    same_floor += ok
+                else:
+                    ok = x["split"]["execution"] == y["split"]["execution"]
+                    same_ex += ok
+                if not ok:
+                    fails.append(f"transaction {k} ({x['label'] or x['step']}): {loaded[ga]['network']} and "
+                                 f"{loaded[gb]['network']} differ beyond the calldata byte mix")
+            equal = sum(1 for x, y in zip(ra, rb) if x["gasUsed"] == y["gasUsed"])
+            if len(ra) != len(rb):
+                fails.append(f"{loaded[ga]['network']} has {len(ra)} transactions, {loaded[gb]['network']} {len(rb)}")
+            print(f"5. {loaded[ga]['network']} against {loaded[gb]['network']}: calldata length identical in {same_len}, "
+                  f"execution identical in {same_ex}, "
+                  f"floor-bound gasUsed identical in {same_floor}, of {len(ra)}; gasUsed identical in {equal}")
     with tempfile.TemporaryDirectory() as tmp:
         cmd = [sys.executable, "-B", os.path.join(HERE, "table.py"), "--base", base, "--out", tmp]
         for g in glams:
@@ -122,7 +170,7 @@ def main(argv: list[str]) -> int:
         if len(set(execs.values())) != 1:
             fails.append(f"{r['flow']}: execution change differs across Glamsterdam networks {execs}")
     n = len(table["rows"])
-    print(f"{n} flows, {len(dirs)} networks; deploy: {sum(1 for x in deploy if x['create'])} creates of {len(deploy)}")
+    print(f"{n} flows, {len(dirs)} replays; deploy: {sum(1 for x in deploy if x['create'])} creates of {len(deploy)}")
     for f_ in fails:
         print("FAIL", f_)
     print(f"{len(fails)} failures")

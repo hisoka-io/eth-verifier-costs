@@ -36,6 +36,19 @@ ITEMIZED = "20261213T1111Z-itemized-table"
 ITEMIZE_OSAKA = "20261213T1111Z-itemize-mainnet"
 ITEMIZE_GLAM = "20261213T1111Z-itemize-sepolia"
 HASH_EXIT = "20261213T1142Z-hash-exit-itemized-table"
+# Hoodi under its live Glamsterdam rules (2026-12-16), every live call pinned to one block.
+HOODI_BLOCK = 4_221_749
+HOODI_LIVE = "20261216T0305Z-hoodi-live"
+HOODI_LIVE_2 = "20261216T0307Z-hoodi-live-drpc"
+HOODI_TABLE = "20261216T0305Z-hoodi-live-table"
+HOODI_ITEMIZE = "20261216T0321Z-itemize-hoodi"
+HOODI_ITEMIZED = "20261216T0321Z-itemized-table-hoodi"
+HOODI_PROBES = [os.path.join(ROOT, "probes", "saved", f"20261216T0304Z-hoodi-glam-{n}")
+                for n in ("publicnode", "ethpandaops", "drpc")]
+HOODI_ROWS = {"ultrahonk": ("rows/results/20261216T0308Z-howl-ultrahonk-hoodi", "rows/results/20261213T1121Z-howl-ultrahonk"),
+              "groth16": ("rows/results/20261216T0309Z-groth16-bls12-381-hoodi",
+                          "rows/results/20261213T1127Z-groth16-bls12-381"),
+              "whir": ("rows/results/20261216T0309Z-howl-whir-staged-hoodi", "rows/results/20261213T1151Z-howl-whir-staged")}
 PROBE_DIRS = sorted(os.path.join(ROOT, "probes", "saved", d) for d in os.listdir(os.path.join(ROOT, "probes", "saved")))
 STATE_BYTES_PER_SLOT = 64
 REVEAL = "flows: revealFreeze (any sender)"
@@ -104,13 +117,14 @@ def snippets() -> list[tuple[str, str, str]]:
 
     pf = load(R, PER_FLOW, "per-flow.json")["rows"]
     by_flow = {r["flow"]: r for r in pf}
+    live = {r["flow"]: r for r in load(R, HOODI_TABLE, "per-flow.json")["rows"]}
     for r in pf:
         if r["flow"] in ("keystore rotate schedule", "posting escrow complete"):
             continue
         change = f"x{r['sepolia'] / r['mainnet']:.2f}" if r["flow"].startswith("deploy") else pct(r["sepolia"], r["mainnet"])
         want("RESULTS.md", f"| {label(r['flow'], SECTION2_LABELS)} | {r['calldataBytes']:,} | {r['mainnet']:,} | "
-             f"{r['sepolia']:,} | {r['hoodi']:,} | {change} | {r['delta_sepolia']['execution']:+,} |",
-             f"{PER_FLOW}/per-flow.json")
+             f"{r['sepolia']:,} | {live[r['flow']]['hoodi']:,} | {change} | {r['delta_sepolia']['execution']:+,} |",
+             f"{PER_FLOW}/per-flow.json, {HOODI_TABLE}/per-flow.json")
     want("README.md", f"and for {len(pf)} flows of one shielded pool (Howl)", "per-flow.json")
 
     it = load(R, ITEMIZED, "itemized.json")["rows"]
@@ -236,7 +250,8 @@ def snippets() -> list[tuple[str, str, str]]:
     for r in tb:
         glam = cell(r["glamsterdam"]) + (" (DERIVED)" if r["glamsterdam"] is not None and r.get("glamsterdamTag") else "")
         want("RESULTS.md", f"| {SECTION3_LABELS[r['id']]} |", "rows/table.json")
-        want("RESULTS.md", f"| {cell(r['calldataBytes'])} | {cell(r['osaka'])} | {glam} |", f"rows/table.json {r['id']}")
+        want("RESULTS.md", f"| {cell(r['calldataBytes'])} | {cell(r['osaka'])} | {glam} | {cell(r['glamsterdamHoodi'])} |",
+             f"rows/table.json {r['id']}")
     g16 = load(ROOT, t_by["groth16-bls12-381-withdraw"]["source"], "row.json")["rows"]
     ex = {r["verifyExecution"] for r in g16 if r["statement"] == "withdraw"}
     if len(ex) == 1:
@@ -263,6 +278,8 @@ def snippets() -> list[tuple[str, str, str]]:
         want("RESULTS.md", f"withdrawal event log over blocks {int(q['fromBlock'], 16):,} to {int(q['toBlock'], 16):,}",
              f"rows/saved/{rid}/logs.request.json")
 
+    out.extend(hoodi_snippets())
+
     rows = 0
     for d in PROBE_DIRS:
         s, diffs = probe_check.rebuild(d)
@@ -282,6 +299,160 @@ def snippets() -> list[tuple[str, str, str]]:
     want("RESULTS.md", f"Known-answer tests: {tests} of {tests}", "txcost/test_txcost.py")
     want("REPRODUCE.md", f"# {tests} known-answer tests, incl. two saved mainnet receipts", "txcost/test_txcost.py")
     return out
+
+
+def hoodi_snippets() -> list[tuple[str, str, str]]:
+    """The Hoodi rows under live Glamsterdam rules: one pinned block, and how they compare with Sepolia."""
+    out: list[tuple[str, str, str]] = []
+
+    def want(doc: str, text: str, src: str) -> None:
+        out.append((doc, text, src))
+
+    heads = [load(d, "head.block.response.json")["result"] for d in HOODI_PROBES]
+    heads += [load(R, d, "head.json") for d in (HOODI_LIVE, HOODI_LIVE_2)]
+    heads += [load(ROOT, HOODI_ROWS[k][0], "hoodi", "head.response.json.gz")["result"] for k in ("ultrahonk", "groth16")]
+    blocks = {int(h["number"], 16) for h in heads}
+    bal = all(h.get("blockAccessListHash") for h in heads)
+    # The WHIR runner saves no head: its simulated blocks must sit on the pinned head (parentHash) and carry a block
+    # access list hash themselves.
+    hashes = {h["hash"] for h in heads}
+    for c in ("transfer", "withdraw"):
+        for k in ("honest", "tampered"):
+            sim = load(ROOT, HOODI_ROWS["whir"][0], "hoodi", f"{c}-{k}.response.json.gz")["result"]
+            bal = bal and bool(sim) and sim[0]["parentHash"] in hashes and all(b.get("blockAccessListHash") for b in sim)
+    if len(hashes) != 1:
+        bal = False
+    pinned = [load(ROOT, HOODI_ROWS["whir"][0], "hoodi", f"{c}-{k}.request.json.gz")["params"][1]
+              for c in ("transfer", "withdraw") for k in ("honest", "tampered")]
+    pinned += [x["batch"][1]["params"][1] for x in load(R, HOODI_ITEMIZE, "requests.json.gz")]
+    sources = [load(R, d, "source.json")["block"] for d in (HOODI_LIVE, HOODI_LIVE_2, HOODI_ITEMIZE)]
+    sources += [load(ROOT, v[0], "source.json")["block"] for v in HOODI_ROWS.values()]
+    if blocks != {HOODI_BLOCK} or not bal or set(pinned) != {hex(HOODI_BLOCK)} or set(sources) != {HOODI_BLOCK}:
+        want("RESULTS.md", f"the Hoodi runs are not all pinned to block {HOODI_BLOCK:,} with a block access list hash",
+             "Hoodi heads and requests")
+    want("README.md", f"pinned to Hoodi block {HOODI_BLOCK:,}", "Hoodi heads")
+    want("RESULTS.md", f"pinned to Hoodi block {HOODI_BLOCK:,}", "Hoodi heads")
+    limit = {int(h["gasLimit"], 16) for h in heads}
+    want("RESULTS.md", f"block gas limit {limit.pop():,}" if len(limit) == 1 else "Hoodi gas limit differs", "Hoodi heads")
+
+    n_ok = n_all = 0
+    for d in HOODI_PROBES:
+        s, diffs = probe_check.rebuild(d)
+        exp = probe_check.expected(s["ruleByTimestamp"])
+        for r in s["rows"]:
+            n_all += 1
+            w = exp[r["probe"]]
+            n_ok += (not diffs and s["ruleByTimestamp"] == "glamsterdam" and
+                     (r["status"] == 0 if w is None else (r["status"], r["gasUsed"]) == (1, w)))
+    sep = {r["probe"]: (r["status"], r["gasUsed"]) for r in load(ROOT, "probes", "saved", "20261213T0931Z-sepolia",
+                                                              "summary.json")["rows"] if r["probe"] != "create-65537"}
+    eq = sum(1 for d in HOODI_PROBES for r in load(d, "summary.json")["rows"]
+             if r["probe"] in sep and (r["status"], r["gasUsed"]) == sep[r["probe"]])
+    want("RESULTS.md", f"{len(HOODI_PROBES)} endpoints: {n_ok} of {n_all} probes match the Glamsterdam derivation",
+         "probes/saved/20261216T0304Z-hoodi-glam-*")
+    want("RESULTS.md", f"equal to Sepolia's in {eq} of {len(sep) * len(HOODI_PROBES)}", "probes/saved")
+    want("README.md", f"and {eq} of {len(sep) * len(HOODI_PROBES)} probes", "probes/saved")
+
+    live, again = load(R, HOODI_LIVE, "replay.json"), load(R, HOODI_LIVE_2, "replay.json")
+    sched, sepo = load(R, FULL["hoodi"], "replay.json"), load(R, FULL["sepolia"], "replay.json")
+    same = lambda a, b: sum(1 for x, y in zip(a["rows"], b["rows"]) if (x["status"], x["gasUsed"]) == (y["status"], y["gasUsed"]))
+    n = len(live["rows"])
+    want("RESULTS.md", f"{live['statusOk']} of {n} transactions status 1", f"{HOODI_LIVE}/replay.json")
+    want("RESULTS.md", f"equal to the 2026-12-13 Hoodi replay in {same(live, sched)} of {n} transactions", "replay.json")
+    want("RESULTS.md", f"the two endpoints agree in {same(live, again)} of {n}", "replay.json")
+    ex = fl = 0
+    for x, y in zip(sepo["rows"], live["rows"]):
+        if x["split"]["floor_binds"] or y["split"]["floor_binds"]:
+            fl += x["gasUsed"] == y["gasUsed"]
+        else:
+            ex += x["split"]["execution"] == y["split"]["execution"]
+    eq_gas = sum(1 for x, y in zip(sepo["rows"], live["rows"]) if x["gasUsed"] == y["gasUsed"])
+    mix = [y["gasUsed"] - x["gasUsed"] for x, y in zip(sepo["rows"], live["rows"]) if x["gasUsed"] != y["gasUsed"]]
+    by12 = all(d == 12 * (x["zeroBytes"] - y["zeroBytes"]) for d, x, y in
+               ((y["gasUsed"] - x["gasUsed"], x, y) for x, y in zip(sepo["rows"], live["rows"])) if d)
+    want("RESULTS.md", f"gasUsed equal in {eq_gas} of {n}; execution equal in {ex} of {n - fl} and the floor-bound "
+         f"transaction equal ({fl} of {fl}); the other {len(mix)} differ by {min(mix):+,} to {max(mix):+,} gas"
+         + (", 12 gas per zero byte of difference" if by12 else ", NOT 12 gas per zero byte"), "replay.json")
+    want("README.md", f"equal in {eq_gas} of {n} transactions; the other {len(mix)} differ by {min(mix):+,} to "
+         f"{max(mix):+,} gas", "replay.json")
+    want("RESULTS.md", byte_mix_classes(sepo, live), "glamsterdam/bundles, replay.json")
+    pf_live = load(R, HOODI_TABLE, "per-flow.json")["rows"]
+    d_flow = [r["hoodi"] - r["sepolia"] for r in pf_live]
+    k = sum(1 for r, d in zip(pf_live, d_flow)
+            if d == r["delta_hoodi"]["calldata_mix_gas"] - r["delta_sepolia"]["calldata_mix_gas"])
+    want("RESULTS.md", f"Hoodi minus Sepolia equals the byte-mix difference in {k} of {len(pf_live)} flows "
+         f"({min(d_flow):+,} to {max(d_flow):+,} gas)", f"{HOODI_TABLE}/per-flow.json")
+    want("RESULTS.md", f"(Sepolia {len(sepo['emptiedAddresses'])}, Hoodi {len(live['emptiedAddresses'])}), which leaves the "
+         f"same empty accounts; the canonical Safe stack matches on both "
+         f"({len(sepo['safeStackOverridden']) + len(live['safeStackOverridden'])} overridden)", "replay.json")
+    hh, sh = load(R, HOODI_LIVE, "head.json"), load(R, FULL["sepolia"], "head.json")
+    old_h = load(R, FULL["hoodi"], "replay.json")
+    want("RESULTS.md", f"Hoodi's base fee ({int(hh['baseFeePerGas'], 16):,} wei) and Sepolia's ({int(sh['baseFeePerGas'], 16):,} "
+         f"wei) set no gas, and the per-call gas limit ({live['gasPerCall'] // 10**6}M at Hoodi's new "
+         f"{round(int(hh['gasLimit'], 16) / 1e6)}M block limit, {old_h['gasPerCall']:,} under the "
+         f"{round(int(load(R, FULL['hoodi'], 'head.json')['gasLimit'], 16) / 1e6)}M limit of 2026-12-13)", "head.json, replay.json")
+    want("RESULTS.md", f"base fee {int(hh['baseFeePerGas'], 16):,} wei", "head.json")
+
+    hi, si = load(R, HOODI_ITEMIZED, "itemized.json")["rows"], load(R, ITEMIZED, "itemized.json")["rows"]
+    keys = ("osaka", "base_2780", "state_8037", "stateBytes", "regular", "verifierGlamsterdam", "verifierOsaka")
+    flows_eq = sum(1 for a, b in zip(hi, si) if a["flow"] == b["flow"] and all(a.get(k) == b.get(k) for k in keys))
+    want("RESULTS.md", f"identical to Sepolia's in {flows_eq} of {len(si)} flows", f"{HOODI_ITEMIZED}/itemized.json")
+    hr = load(R, HOODI_ITEMIZE, "itemized.json")["rows"]
+    rp = {i: r for i, r in enumerate(live["rows"])}
+    hits = sum(1 for r in hr if r["gasUsed"] == rp[r["index"]]["gasUsed"])
+    want("RESULTS.md", f"Hoodi {hits} of {len(hr)}", "itemize hoodi")
+
+    eq_rows = tot = 0
+    for k, (new, old) in HOODI_ROWS.items():
+        key = "circuit" if k == "whir" else "statement"
+        o = {r[key]: r for r in load(ROOT, old, "row.json")["rows"] if r["network"] == "sepolia"}
+        for r in load(ROOT, new, "row.json")["rows"]:
+            tot += 1
+            eq_rows += all(r[f] == o[r[key]].get(f) for f in r if f not in ("network", "block"))
+    want("RESULTS.md", f"equal Sepolia's in every field, {eq_rows} of {tot}", "rows/results/*-hoodi")
+    want("README.md", f"verifier runs equal Sepolia's in {eq_rows} of {tot}", "rows/results/*-hoodi")
+    return out
+
+
+SAFE_EXEC = bytes.fromhex("6a761202")
+SAFE_SIGNATURES_ARG = 9
+
+
+def byte_mix_classes(sepo: dict, live: dict) -> str:
+    """Where the Sepolia and Hoodi bundles differ, for the transactions whose gasUsed differs, in RESULTS.md's wording."""
+    txs = {n: load(ROOT, "glamsterdam", "bundles", f"{n}.json.gz")["transactions"] for n in ("sepolia", "hoodi")}
+    word = lambda b, i: int.from_bytes(b[i:i + 32], "big")
+    same_len = identical = same_zeros = 0
+    proof, sigs, safe_other, create = [], [], [], []
+    for i, (s, h, x, y) in enumerate(zip(txs["sepolia"], txs["hoodi"], sepo["rows"], live["rows"])):
+        a, b = bytes.fromhex(s["input"][2:]), bytes.fromhex(h["input"][2:])
+        same_len += len(a) == len(b)
+        identical += a == b
+        same_zeros += a != b and a.count(0) == b.count(0)
+        if x["gasUsed"] == y["gasUsed"] or len(a) != len(b) or (s["to"] or "") != (h["to"] or ""):
+            continue
+        diff = [k for k in range(len(a)) if a[k] != b[k]]
+        if s["to"] is None:
+            create.append((i, diff[0], diff[-1], len(a)))
+        elif a[:4] == SAFE_EXEC:
+            off = 4 + word(a, 4 + 32 * SAFE_SIGNATURES_ARG)
+            start, end = off + 32, off + 32 + word(a, off)
+            (sigs if all(start <= k < end for k in diff) else safe_other).append(i)
+        else:
+            proof.append(i)
+    n = len(sepo["rows"])
+    idx = lambda xs: ", ".join(str(i) for i in xs)
+    cr = "; ".join(f"bytes {lo:,} to {hi:,} of {ln:,} (transaction {i})" for i, lo, hi, ln in create)
+    return (f"The two bundles carry the same transactions at the same calldata length ({same_len} of {n}): {identical} "
+            f"identical, {n - identical} with different bytes "
+            f"({same_zeros} of them with the same number of zero bytes). Of the "
+            f"{len(proof) + len(sigs) + len(safe_other) + len(create)} whose gasUsed differs, {len(proof)} are calls to "
+            f"Howl's pool, keystore and Kage contracts that carry proofs bound to `block.chainid`; {len(sigs)} are Safe "
+            f"`execTransaction` calls whose arguments match up to the owner signatures, and only the signatures differ "
+            f"(transactions {idx(sigs)}; a Safe owner signs an EIP-712 domain that holds the chain id, INFERRED); "
+            f"{len(safe_other)} is a Safe `execTransaction` whose Timelock batch and signatures differ (transaction "
+            f"{idx(safe_other)}, the governance deploy-queue execute); {len(create)} is a deploy create whose creation "
+            f"data differs in {cr}.")
 
 
 def main() -> int:

@@ -4,11 +4,11 @@ Re-runnable gas costs for privacy-pool verifiers and for 23 flows of one shielde
 (mainnet's rules on 2026-12-13) and under Glamsterdam (EIP-2780, 7976, 7981, 8037, 8038, 7954), measured with read-only
 `eth_simulateV1` and `debug_traceCall` on mainnet, Sepolia and Hoodi, with every request and response saved.
 
-**Status:** research measurements taken on 2026-12-13. The offline checks below rebuild the derived results from the
-saved requests and responses and check the README and RESULTS figures against that data (RESULTS.md section 4 lists
-what they cover). Glamsterdam rules apply on Hoodi from 2026-12-15 19:12:24 UTC (EIP-7773); Hoodi rows under those
-live rules are the next milestone, as a separate commit. Headline results below are MEASURED unless tagged; method and
-limits in [RESULTS.md](RESULTS.md).
+**Status:** research measurements taken on 2026-12-13, with the Hoodi rows re-run on 2026-12-16 under Hoodi's live
+Glamsterdam rules (active since 2026-12-15 19:12:24 UTC, EIP-7773), every call pinned to Hoodi block 4,221,749. The
+offline checks below rebuild the derived results from the saved requests and responses and check the README and
+RESULTS figures against that data (RESULTS.md section 4 lists what they cover). Headline results below are MEASURED
+unless tagged; method and limits in [RESULTS.md](RESULTS.md).
 
 | Result | Value | Tag |
 |---|---|---|
@@ -23,14 +23,15 @@ limits in [RESULTS.md](RESULTS.md).
 | Tacit STARFISH per landed block on mainnet (4 transactions, up to block 26,621,173) | 20,459,200 to 20,492,390 (5 latest landings); 23.07M to 23.14M under EIP-7976 | MEASURED, DERIVED |
 | Tornado Cash and Privacy Pools withdrawals on mainnet (blocks 26,612,024 to 26,621,023), whole transaction | 349,043 to 349,079 and 611,379 to 716,386 (5 each) | MEASURED |
 | ZKsync Airbender v3 batch proof under EIP-7976 | 5,330,077 to 7,008,152: the floor binds | READ, DERIVED |
-| Rule probes, 5 runs on 3 networks | 45 of 45 match the EIP formulas | MEASURED |
+| Hoodi under live Glamsterdam rules against Sepolia, 160-transaction Howl replay | equal in 99 of 160 transactions; the other 61 differ by -228 to +144 gas, all from the calldata byte mix (same length, a different zero-byte mix at 12 gas per zero byte; execution equal) of chain-bound proofs, Safe owner signatures and deploy data; probes and verifier runs equal Sepolia's in 11 of 11 rows and 24 of 24 probes | MEASURED, DERIVED |
+| Rule probes, 8 runs on 3 networks | 72 of 72 match the EIP formulas | MEASURED |
 
 ## Reproduce in three commands (offline, from saved data)
 
 ```
 python3 -B -m unittest discover -s txcost -v     # 12 known-answer tests
 bash scripts/check-saved.sh                       # every offline check over the saved requests and responses
-bash scripts/plant-check.sh                       # 40 planted errors: each red, restored by sha256, green
+bash scripts/plant-check.sh                       # 54 planted errors: each red, restored by sha256, green
 ```
 
 Live re-runs (probes, the three replays, the per-flow traces, the verifier rows) and regenerating the Howl bundles

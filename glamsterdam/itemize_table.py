@@ -5,8 +5,8 @@ Inputs: itemize.py runs on mainnet (Osaka) and Sepolia (Glamsterdam), and the tw
 transaction's calldata shape, and for mainnet deploy totals: creations are traced on Sepolia only).
 For each flow (the same flows as table.py), Delta = gasUsed(Sepolia) - gasUsed(mainnet) is split into:
   base_2780   intrinsic change from EIP-2780 on the same bytes                          DERIVED (txcost)
-  calldata_mix_gas  standard calldata gas difference between the two bundles (chain-bound proofs: same length,
-              different zero and non-zero byte mix)                                       DERIVED (txcost)
+  calldata_mix_gas  standard calldata gas difference between the two bundles (proofs, Safe signatures, deploy data:
+              same length, different zero and non-zero byte mix)                          DERIVED (txcost)
   state_8037  EIP-8037 state gas, the client's own stateGasUsed counter               MEASURED
   regular     the rest: change in regular execution gas (EIP-8038 state access, the regular part of EIP-8037's
               split of SSTORE and CREATE, and any other repricing)                     DERIVED (remainder)

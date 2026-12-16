@@ -6,7 +6,7 @@ a fixed address by state override (nothing is deployed or signed) and verify() i
 calldata, which must return true, and with its last byte flipped, which must be rejected (false, or a revert). The
 gasUsed of the honest call is split by txcost into intrinsic and verify() execution under the network's rules.
 
-Usage: verify_alone.py --fixtures <dir> --row <row id> --rpc <url> [--rpc <url> ...] --out <dir>
+Usage: verify_alone.py --fixtures <dir> --row <row id> --rpc <url> [--rpc <url> ...] --out <dir> [--block <number>]
        verify_alone.py --fixtures <dir> --check <out dir>
 Writes <out>/<network>/<statement>-{honest,tampered}.{request,response}.json, <out>/<network>/head.* and <out>/row.json.
 --check (offline) rebuilds row.json from the saved requests and responses (plain or .gz): each saved request must carry
@@ -29,11 +29,11 @@ TARGET = "0x00000000000000000000000000000000000b1500"
 SENDER = "0x00000000000000000000000000000000000c0de0"
 
 
-def simulate(rpc: t.Rpc, code: str, calldata: str, tag: str) -> dict:
+def simulate(rpc: t.Rpc, code: str, calldata: str, tag: str, block: str = "latest") -> dict:
     res = rpc.call("eth_simulateV1", [{"blockStateCalls": [{
         "stateOverrides": {TARGET: {"code": code}},
         "calls": [{"from": SENDER, "to": TARGET, "input": calldata, "gas": hex(16_777_216)}]}],
-        "validation": False}, "latest"], tag)
+        "validation": False}, block], tag)
     return res[0]
 
 
@@ -119,20 +119,20 @@ def check(fixtures: str, out: str) -> int:
     return 1 if fails else 0
 
 
-def run(fixtures: str, row_id: str, urls: list[str], out: str) -> int:
+def run(fixtures: str, row_id: str, urls: list[str], out: str, block: int | None = None) -> int:
     statements = statements_in(fixtures)
     rows = []
     for url in urls:
         chain = int(t.Rpc(url, None, None).call("eth_chainId", [], "c"), 16)
         net = t.FORKS[chain]["name"]
         rpc = t.Rpc(url, os.path.join(out, net), None)
-        head = rpc.call("eth_getBlockByNumber", ["latest", False], "head")
+        head = rpc.call("eth_getBlockByNumber", [hex(block) if block is not None else "latest", False], "head")
         rule = t.rule_at(chain, int(head["timestamp"], 16))
         for stmt in statements:
             code, cd = fixture(fixtures, stmt)
             bad = tampered_calldata(cd)
-            honest = simulate(rpc, code, cd, f"{stmt}-honest")
-            tampered = simulate(rpc, code, bad, f"{stmt}-tampered")
+            honest = simulate(rpc, code, cd, f"{stmt}-honest", head["number"] if block is not None else "latest")
+            tampered = simulate(rpc, code, bad, f"{stmt}-tampered", head["number"] if block is not None else "latest")
             rows.append(row_of(net, rule, stmt, cd, honest, tampered))
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "row.json"), "w") as f:
@@ -151,12 +151,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--rpc", action="append")
     ap.add_argument("--out")
     ap.add_argument("--check", metavar="OUT", help="offline: rebuild OUT/row.json from its saved responses")
+    ap.add_argument("--block", type=int, help="simulate on top of this block (default: the latest)")
     a = ap.parse_args(argv)
     if a.check:
         return check(a.fixtures, a.check)
     if not (a.row and a.rpc and a.out):
         ap.error("--row, --rpc and --out are required unless --check is given")
-    return run(a.fixtures, a.row, a.rpc, a.out)
+    return run(a.fixtures, a.row, a.rpc, a.out, a.block)
 
 
 if __name__ == "__main__":

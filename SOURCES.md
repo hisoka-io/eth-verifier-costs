@@ -64,4 +64,7 @@ ethereum-rpc.publicnode.com, ethereum.publicnode.com (recent `eth_getLogs`), eth
 ethereum-hoodi-rpc.publicnode.com (Geth 1.17.10), eth.drpc.org, hoodi.drpc.org, rpc.sepolia.ethpandaops.io and
 rpc.hoodi.ethpandaops.io. The two ethpandaops endpoints rotate between client backends; on 2026-12-13 they served
 reth 2.12.1, Nethermind 2.3.0, ethrex 34.0.0, Geth 1.17.11, Erigon 3.8.3 and Besu 26.11.3 at different times. The
-client of every saved trace is recorded in its `itemized.json`.
+client of every saved trace is recorded in its `itemized.json`. On 2026-12-16, for the Hoodi runs under live Glamsterdam rules
+(pinned to Hoodi block 4,221,749), the three Hoodi endpoints reported Geth 1.17.11 (publicnode), Besu 26.12.0
+(ethpandaops) and Geth/v10.0.0/drpc (drpc) to the probes, and the ethpandaops traces were served by Geth, Besu and
+reth.

@@ -1,0 +1,38 @@
+{
+ "row": "groth16-bls12-381",
+ "tag": "MEASURED",
+ "rows": [
+  {
+   "network": "hoodi",
+   "rule": "glamsterdam",
+   "block": 4221750,
+   "statement": "deposit",
+   "gasUsed": 302156,
+   "calldataBytes": 1028,
+   "zeroBytes": 316,
+   "intrinsic": 27656,
+   "verifyExecution": 274500,
+   "floorBinds": false,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "tamperedReturns": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "tamperedStatus": "0x1"
+  },
+  {
+   "network": "hoodi",
+   "rule": "glamsterdam",
+   "block": 4221750,
+   "statement": "withdraw",
+   "gasUsed": 349481,
+   "calldataBytes": 1220,
+   "zeroBytes": 437,
+   "intrinsic": 29276,
+   "verifyExecution": 320205,
+   "floorBinds": false,
+   "honestReturnsTrue": true,
+   "tamperedRejected": true,
+   "tamperedReturns": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "tamperedStatus": "0x1"
+  }
+ ]
+}

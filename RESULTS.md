@@ -3,15 +3,18 @@
 Every number carries a tag: **MEASURED** (run here; command and saved request/response named), **DERIVED** (arithmetic
 on measured or cited inputs, formula shown), **READ** (a project's own published figure, with link and date) or
 **INFERRED** (reasoning). Measurements were taken on 2026-12-13 from 09:31 UTC through the 1151Z run (rows/results/20261213T1151Z-howl-whir-staged).
+The Hoodi rows under live Glamsterdam rules were taken on 2026-12-16 from 03:04 to 03:26 UTC, every call pinned to Hoodi
+block 4,221,749 (section 2c).
 
 Rule names: "Osaka" is mainnet's rule set on 2026-12-13 (EIP-7623 calldata floor of 10 gas per token, 21,000 base,
 EIP-7825 per-transaction cap); txcost calls this calldata rule set `prague` because Fusaka left it unchanged.
 "Glamsterdam" is EIP-2780 (base cost decomposed: 15,000 for a call), EIP-7976 (floor of 64 gas per calldata byte),
 EIP-7981, EIP-8037 (state gas, CPSB 1,530), EIP-8038 (state access) and EIP-7954 (64 KiB code). Sepolia runs
-Glamsterdam since 2026-10-06. Glamsterdam rules apply on Hoodi from 2026-12-15 19:12:24 UTC (EIP-7773); the mainnet
-row of EIP-7773's activation table is blank at ethereum/EIPs 3af21509 (READ).
+Glamsterdam since 2026-10-06 and Hoodi since 2026-12-15 19:12:24 UTC (EIP-7773; MEASURED: Hoodi block 4,221,749 carries
+a `blockAccessListHash` on all three endpoints used); the mainnet row of EIP-7773's activation table is blank at
+ethereum/EIPs 3af21509 (READ).
 
-## 1. Rule probes (MEASURED, 45 of 45 match their derivation)
+## 1. Rule probes (MEASURED, 72 of 72 match their derivation)
 
 `probes/probe.py` sends nine minimal read-only `eth_simulateV1` calls; `probes/check.py` derives each expected gasUsed
 from the EIP formulas. Saved under `probes/saved/`.
@@ -33,6 +36,12 @@ probes match the Glamsterdam derivation, except that the 64 KiB create runs out 
 100,504,388 and Hoodi's block gas limit is 60,000,000 (EIP-8037 bounds a transaction's gas by the block limit). So a
 65,536-byte contract fits in one transaction on a network with a block gas limit above about 100.5M (DERIVED).
 
+Hoodi under its live Glamsterdam rules, pinned to Hoodi block 4,221,749 (block gas limit 199,999,809, 2026-12-16), through
+3 endpoints: 27 of 27 probes match the Glamsterdam derivation (publicnode, ethpandaops and drpc; each `summary.json` records the client that
+answered), and every gasUsed is equal to Sepolia's in 24 of 24 (the eight
+probes that run; the 65,537-byte create is refused on both). Hoodi's block gas limit is now about 200M, so the 64 KiB
+create fits in one transaction there as well: 100,504,388, as on Sepolia. Saved: `probes/saved/20261216T0304Z-hoodi-glam-*`.
+
 ## 2. Howl per flow: Osaka against Glamsterdam (MEASURED)
 
 Source: Howl (hisoka-io/darkpool, Apache-2.0) at `b17ae056`. Its own local rehearsal (`scripts/rehearse-local.sh`:
@@ -45,9 +54,11 @@ needs a later block than its `commitFreeze` and shared an anvil second with it (
 holds: EIP-2780 exactly -6,000 per call and -29,000 per create (28 creates of 31 deploy transactions), and the
 execution change identical on Sepolia and Hoodi for 23 of 23 flows.
 
-Columns: mainnet (Osaka, base block 26,620,746), Sepolia (Glamsterdam, live), Hoodi (Glamsterdam as scheduled: blocks
-stamped after the fork time on a Nethermind endpoint that applies the scheduled rules; a re-run on live rules after
-2026-12-15 19:12:24 UTC is the next milestone, as a separate commit). Results: `glamsterdam/results/20261213T1029Z-*`.
+Columns: mainnet (Osaka, base block 26,620,746), Sepolia (Glamsterdam, live), Hoodi (Glamsterdam, live: the replay
+pinned to Hoodi block 4,221,749 on 2026-12-16, `glamsterdam/results/20261216T0305Z-hoodi-live`; section 2c). The
+2026-12-13 Hoodi run, with blocks stamped after the fork time on a Nethermind endpoint that applied the scheduled
+rules, gave the same status and gasUsed for all 160 transactions. Results: `glamsterdam/results/20261213T1029Z-*`
+and `20261216T0305Z-hoodi-live-table`.
 
 | Flow | Calldata B | Mainnet | Sepolia | Hoodi | Change (DERIVED) | of which execution |
 |---|---:|---:|---:|---:|---:|---:|
@@ -89,8 +100,8 @@ What the split shows (DERIVED from the table):
   itemizes the floor's effect on the regular-gas dimension.
 - The rest is execution repricing, itemized by EIP in section 2a. It dominates every row; the opening deposit into a
   fresh pool and the deploy pay most, because they create state.
-- Same calldata, same state, two clients (Sepolia endpoint and Hoodi's Nethermind endpoint): identical execution
-  change in 23 of 23 flows.
+- Same state on separate endpoints (Sepolia's, and Hoodi's live run on ethpandaops and drpc), calldata of the same
+  length with a different zero and non-zero byte mix (section 2c): identical execution change in 23 of 23 flows.
 
 Mainnet against the rehearsal's own anvil (Prague hardfork, anvil 1.3.2 default): the difference equals the MODEXP
 repricing in 77 of 77 traced calls (`check_itemized.py` check 7; `revealFreeze` excepted, section 5). A proof
@@ -101,8 +112,7 @@ MODEXP calls, costs 5 x 2,699 = 13,495 more; the 30 traced calls with no MODEXP 
 two whose only verifier frames use 1,039 gas (MEASURED; prices DERIVED from each call's input). Anvil-only gas figures
 therefore read 2,699 low per MODEXP call.
 
-Next milestones: Hoodi on live Glamsterdam rules after 2026-12-15 19:12:24 UTC and a deploy with a public-network
-configuration (this deploy uses the rehearsal's local configuration).
+Next milestone: a deploy with a public-network configuration (this deploy uses the rehearsal's local configuration).
 
 ## 2a. Howl per flow: the Glamsterdam change itemized by EIP (MEASURED and DERIVED)
 
@@ -201,27 +211,86 @@ calls no precompiles (Grumpkin arithmetic in EVM code), so Osaka's precompile re
 the harness importing `GrumpkinNoPrecompile`). Scope: a test harness whose fixture funds the pool through a stub proof
 verifier (the suite imports `StubVerifier`); the exit itself carries no proof.
 
+## 2c. Hoodi under live Glamsterdam rules, against Sepolia (MEASURED and DERIVED)
+
+Glamsterdam is live on Hoodi since 2026-12-15 19:12:24 UTC. On 2026-12-16 every Hoodi step of sections 1 to 3 ran
+again with read-only calls, pinned to Hoodi block 4,221,749 (timestamp 1797390228, block gas limit 199,999,809, base
+fee 635,837,002 wei, `blockAccessListHash` present; the staged WHIR runs save no head, and their simulated blocks sit on
+the pinned block's hash and carry their own `blockAccessListHash`), each run's endpoint, block and time in its
+`source.json`:
+
+| Hoodi run (2026-12-16) | Endpoint | Saved under | Result |
+|---|---|---|---|
+| rule probes | publicnode, ethpandaops, drpc | `probes/saved/20261216T0304Z-hoodi-glam-*` | section 1 |
+| full bundle replay | ethpandaops (load-balanced across clients) | `glamsterdam/results/20261216T0305Z-hoodi-live` | Hoodi column of section 2 |
+| same replay, second endpoint | drpc (reports Geth/v10.0.0/drpc) | `glamsterdam/results/20261216T0307Z-hoodi-live-drpc` | equal to the first |
+| per-flow traces | ethpandaops (Geth, Besu and reth served the traces) | `glamsterdam/results/20261216T0321Z-itemize-hoodi` | itemized table below |
+| UltraHonk and Groth16 verifiers alone | publicnode | `rows/results/20261216T030[89]Z-*-hoodi` | Hoodi column of section 3 |
+| staged WHIR flows | ethpandaops | `rows/results/20261216T0309Z-howl-whir-staged-hoodi` | Hoodi column of section 3 |
+
+publicnode answered the 1.6 MB replay request with HTTP 503 ("Request body size limit reached"), so the replay ran on
+the other two endpoints.
+
+Results (MEASURED; checks in `glamsterdam/check.py`, `check_itemized.py`, `rows/verify_alone.py --check`,
+`rows/whir_staged.py --check` and `scripts/check_docs.py`):
+- Replay: 159 of 160 transactions status 1 (the known `revealFreeze`, section 5), equal to the 2026-12-13 Hoodi replay
+  in 160 of 160 transactions (status and gasUsed), and the two endpoints agree in 160 of 160.
+- Per-flow traces, itemized as in section 2a: every check of section 2a holds (106 of 106 regular counters and state
+  bytes, 49 of 49 verifier frames equal under Osaka and Glamsterdam); trace totals equal the replay, Hoodi 105 of 106
+  (the known `revealFreeze`). EIP-2780 base, EIP-8037 state gas, regular execution and verifier frames are identical
+  to Sepolia's in 23 of 23 flows (`glamsterdam/results/20261216T0321Z-itemized-table-hoodi`).
+- Verifier rows: the UltraHonk, Groth16 and staged WHIR runs on Hoodi equal Sepolia's in every field, 11 of 11 (gasUsed,
+  calldata, intrinsic, execution, verdicts and, for WHIR, every transaction of the flow).
+
+Hoodi against Sepolia, both under Glamsterdam, transaction by transaction over the 160-transaction replay: gasUsed equal
+in 99 of 160; execution equal in 159 of 159 and the floor-bound transaction equal (1 of 1); the other 61 differ by
+-228 to +144 gas, 12 gas per zero byte of difference. Why (DERIVED):
+- Same gas where the calls are the same: the probes, the verifier rows (code by state override, same calldata) and the
+  staged WHIR flows send the same bytes on both networks, so Hoodi's figures equal Sepolia's exactly.
+- Calldata byte mix: each network has its own bundle, recorded with its own chain id. The two bundles carry the same
+  transactions at the same calldata length (160 of 160): 85 identical, 75 with different bytes (13 of them with the same
+  number of zero bytes). Of the 61 whose gasUsed differs, 46 are calls to Howl's pool, keystore and Kage contracts that
+  carry proofs bound to `block.chainid`; 13 are Safe `execTransaction` calls whose arguments match up to the owner
+  signatures, and only the signatures differ (transactions 37, 84, 90, 91, 92, 96, 98, 99, 100, 120, 140, 141, 142; a
+  Safe owner signs an EIP-712 domain that holds the chain id, INFERRED); 1 is a Safe `execTransaction` whose Timelock
+  batch and signatures differ (transaction 39, the governance deploy-queue execute); 1 is a deploy create whose creation
+  data differs in bytes 1,364 to 1,427 of 1,648 (transaction 24). Standard calldata gas stays at 4 per zero byte and 16
+  per non-zero byte (EIP-2028) inside Glamsterdam's intrinsic gas, so a transaction moves by 12 gas per zero byte of
+  difference. The EIP-7976 floor (64 per byte) depends on length only, so the one floor-bound transaction (the
+  governance schedule, 1,069,976) is equal on both. Per flow (section 2) this is the only difference: Hoodi minus
+  Sepolia equals the byte-mix difference in 23 of 23 flows (-228 to +96 gas), and the execution change is identical
+  (`check.py` check 3).
+- State: each replay creates its own fresh pool inside the simulation, so the pool's state is the bundle's own on both
+  networks. Addresses the rehearsal creates that already hold something on the target are emptied first (Sepolia 31,
+  Hoodi 6), which leaves the same empty accounts; the canonical Safe stack matches on both (0 overridden).
+- Block parameters: Hoodi's base fee (635,837,002 wei) and Sepolia's (12 wei) set no gas, and the per-call gas limit
+  (150M at Hoodi's new 200M block limit, 59,999,999 under the 60M limit of 2026-12-13) leaves gasUsed unchanged: the
+  2026-12-13 and 2026-12-16 Hoodi replays agree in all 160 transactions.
+
 ## 3. Verifier costs (`rows/TABLE.md`, built by `rows/build_table.py`)
 
-| Row | Proof system | Scope | Tag | Calldata B | Osaka | Glamsterdam |
-|---|---|---|---|---:|---:|---:|
-| Howl withdraw | UltraHonk ZK over BN254, bb 5.3.0 optimized verifier | one withdraw on a warm pool, whole transaction | MEASURED | 8,868 | 1,003,007 | 1,205,031 |
-| Howl transfer | same | one private transfer on a warm pool, whole transaction | MEASURED | 9,092 | 962,035 | 1,067,655 |
-| Howl withdraw verifier | same | verify() alone; 673,039 execution | MEASURED | 8,708 | 824,799 | 818,799 |
-| Howl transfer verifier | same | verify() alone; 674,719 execution | MEASURED | 8,964 | 831,199 | 825,199 |
-| Howl withdraw as Groth16 | Groth16 over BLS12-381 via EIP-2537 | verify() alone; 320,205 execution | MEASURED | 1,220 | 355,481 | 349,481 |
-| Howl deposit as Groth16 | same | verify() alone; 274,500 execution | MEASURED | 1,028 | 308,156 | 302,156 |
-| RAILGUN unshield | Groth16 over BN254 | one mainnet transaction, whole transaction | MEASURED | 1,476 | 1,132,300 | 1,126,300 (DERIVED) |
-| Privacy Pools withdrawal | Groth16 over BN254 | 5 latest mainnet withdrawals up to block 26,621,023, whole transaction | MEASURED | 772 to 2,692 | 611,379 to 716,386 | 605,379 to 710,386 (DERIVED) |
-| Tornado Cash withdrawal (1 ETH) | Groth16 over BN254 | 5 latest mainnet withdrawals up to block 26,621,023, whole transaction | MEASURED | 548 | 349,043 to 349,079 | 343,043 to 343,079 (DERIVED) |
-| Howl transfer as Spartan + WHIR | Spartan + WHIR over BN254 Fr, staged verify-and-record | proof tx, 2 stage tx and a final verify() call; verifier only | MEASURED | 115,460 | 39,419,946 | 39,743,760 |
-| Howl withdraw as Spartan + WHIR | same | proof tx, 3 stage tx and a final verify() call; verifier only | MEASURED | 115,172 | 50,144,895 | 50,474,025 |
-| Tacit STARFISH, landed block | Ziren hash-based STARK leg plus SP1 leg | 5 latest mainnet landings up to block 26,621,173, 4 transactions each | MEASURED | 236,112 to 237,200 | 20,459,200 to 20,492,390 | 23,066,517 to 23,138,758 (DERIVED) |
-| Tacit STARFISH | same | per block, four transactions | READ | - | 20.5M to 20.7M | - |
-| ZKsync Airbender v3 | GKR + WHIR | per batch proof, verify and record | READ | 109,268 | 5,330,077 | 7,008,152 (DERIVED) |
-| sol-whir-p3 KoalaBear quintic | WHIR | one verification, dense proof | READ | 54,660 | 2,972,399 | 3,513,240 (DERIVED) |
-| sol-whir-p3 LeanVM terminal | WHIR, Keccak | one verification | READ | 99,044 | 10,666,368 | 10,660,368 (DERIVED) |
-| zkLeanVM terminal | leanVM, Keccak terminal | one terminal proof transaction | READ | ~102 KB | ~8.0M | - |
+| Row | Proof system | Scope | Tag | Calldata B | Osaka | Glamsterdam | Glamsterdam on Hoodi |
+|---|---|---|---|---:|---:|---:|---:|
+| Howl withdraw | UltraHonk ZK over BN254, bb 5.3.0 optimized verifier | one withdraw on a warm pool, whole transaction | MEASURED | 8,868 | 1,003,007 | 1,205,031 | 1,205,055 |
+| Howl transfer | same | one private transfer on a warm pool, whole transaction | MEASURED | 9,092 | 962,035 | 1,067,655 | 1,067,691 |
+| Howl withdraw verifier | same | verify() alone; 673,039 execution | MEASURED | 8,708 | 824,799 | 818,799 | 818,799 |
+| Howl transfer verifier | same | verify() alone; 674,719 execution | MEASURED | 8,964 | 831,199 | 825,199 | 825,199 |
+| Howl withdraw as Groth16 | Groth16 over BLS12-381 via EIP-2537 | verify() alone; 320,205 execution | MEASURED | 1,220 | 355,481 | 349,481 | 349,481 |
+| Howl deposit as Groth16 | same | verify() alone; 274,500 execution | MEASURED | 1,028 | 308,156 | 302,156 | 302,156 |
+| RAILGUN unshield | Groth16 over BN254 | one mainnet transaction, whole transaction | MEASURED | 1,476 | 1,132,300 | 1,126,300 (DERIVED) | - |
+| Privacy Pools withdrawal | Groth16 over BN254 | 5 latest mainnet withdrawals up to block 26,621,023, whole transaction | MEASURED | 772 to 2,692 | 611,379 to 716,386 | 605,379 to 710,386 (DERIVED) | - |
+| Tornado Cash withdrawal (1 ETH) | Groth16 over BN254 | 5 latest mainnet withdrawals up to block 26,621,023, whole transaction | MEASURED | 548 | 349,043 to 349,079 | 343,043 to 343,079 (DERIVED) | - |
+| Howl transfer as Spartan + WHIR | Spartan + WHIR over BN254 Fr, staged verify-and-record | proof tx, 2 stage tx and a final verify() call; verifier only | MEASURED | 115,460 | 39,419,946 | 39,743,760 | 39,743,760 |
+| Howl withdraw as Spartan + WHIR | same | proof tx, 3 stage tx and a final verify() call; verifier only | MEASURED | 115,172 | 50,144,895 | 50,474,025 | 50,474,025 |
+| Tacit STARFISH, landed block | Ziren hash-based STARK leg plus SP1 leg | 5 latest mainnet landings up to block 26,621,173, 4 transactions each | MEASURED | 236,112 to 237,200 | 20,459,200 to 20,492,390 | 23,066,517 to 23,138,758 (DERIVED) | - |
+| Tacit STARFISH | same | per block, four transactions | READ | - | 20.5M to 20.7M | - | - |
+| ZKsync Airbender v3 | GKR + WHIR | per batch proof, verify and record | READ | 109,268 | 5,330,077 | 7,008,152 (DERIVED) | - |
+| sol-whir-p3 KoalaBear quintic | WHIR | one verification, dense proof | READ | 54,660 | 2,972,399 | 3,513,240 (DERIVED) | - |
+| sol-whir-p3 LeanVM terminal | WHIR, Keccak | one verification | READ | 99,044 | 10,666,368 | 10,660,368 (DERIVED) | - |
+| zkLeanVM terminal | leanVM, Keccak terminal | one terminal proof transaction | READ | ~102 KB | ~8.0M | - | - |
+
+Glamsterdam = Sepolia (2026-12-13); Glamsterdam on Hoodi = Hoodi's live rules, pinned to Hoodi block 4,221,749
+(2026-12-16, section 2c); a dash marks a mainnet transaction or a published figure, which have no Hoodi run.
 
 Notes per row:
 - Howl transaction rows: section 2. Howl verifier rows: `rows/verify_alone.py` places each verifier's runtime code
@@ -305,21 +374,24 @@ Notes per row:
 - zkLeanVM: READ from its README ("~102 KB / ~8.0M tx gas, of which the verifier executes ~6.5M"); its Glamsterdam
   projection follows once the project states the zero-byte share of that calldata.
 
-Next milestones for the table: EIP-8037 state gas for the Tacit settlement steps (a simulation of the terminal
-verifier's writes), and a Hoodi column for every row under live Glamsterdam rules (Hoodi from 2026-12-15
-19:12:24 UTC).
+Next milestone for the table: EIP-8037 state gas for the Tacit settlement steps (a simulation of the terminal
+verifier's writes).
 
 ## 4. txcost
 
 `txcost/txcost.py` reads a transaction and its receipt, picks the rule set by the block's timestamp, recomputes
 intrinsic gas and the floor, refuses a receipt that sits below either (wrong rule or formula), and splits gasUsed
 into intrinsic and execution (or bounds execution when the floor binds). Known-answer tests: 12 of 12 (synthetic
-probe vectors, the ZKsync PR 2760 split, and two saved mainnet receipts). `scripts/plant-check.sh` plants 40 errors:
+probe vectors, the ZKsync PR 2760 split, and two saved mainnet receipts). `scripts/plant-check.sh` plants 54 errors:
 wrong constants or formulas across txcost, the probe checker, the per-flow check, the itemization checks (including
 the MODEXP pricing), the hash exit parser and table, the staged WHIR runner and the Tacit grouping; edits to the raw
 saved responses alone (replay, probe, verifier-alone and trace counters), to a derived row and a stored flag, an
-out-of-gas hash exit trace, a dropped event-log entry, and wrong numbers in the derived Markdown tables, README and
-RESULTS. 40 of 40 turn their checks red, and each restore is byte-identical by sha256 and green (MEASURED). The harness
+out-of-gas hash exit trace, a dropped event-log entry, wrong numbers in the derived Markdown tables, README and
+RESULTS, and, for the live Hoodi rows, edits to their raw replay, probe, verifier, WHIR and trace responses, a second
+endpoint's replay that no longer equals the first, a Hoodi transaction that moves beyond the calldata byte mix, a Hoodi
+transaction with a different calldata length, a run off the pinned block, staged WHIR blocks off the pinned head
+or without a block access list hash, a wrong Safe-signature transaction list, and a wrong Hoodi cell in
+`rows/TABLE.md` and RESULTS. 54 of 54 turn their checks red, and each restore is byte-identical by sha256 and green (MEASURED). The harness
 also refuses a plant that leaves its files unchanged.
 
 `scripts/check-saved.sh` rebuilds every derived file from its raw saved requests and responses (replays, probe
@@ -343,5 +415,7 @@ requires it verbatim.
   touched). Addresses the transaction creates are emptied as in the replay. Load-balanced endpoints rotate between
   clients; a trace whose total differs from the replay is traced again (up to 6 times), and every earlier attempt is
   kept in `itemized.json`. The mainnet endpoint traces calls only, so the deploy's Osaka figure comes from the replay.
-- Hoodi itemization: the Hoodi endpoint's trace on 2026-12-13 applied Osaka rules regardless of the overridden block
-  time, so Hoodi's itemized column follows from live traces after 2026-12-15 19:12:24 UTC (next milestone).
+- Hoodi itemization: on 2026-12-13 the Hoodi endpoint's trace applied Osaka rules regardless of the overridden block
+  time; the live traces of 2026-12-16 (section 2c) apply Glamsterdam rules and pass every check of section 2a.
+- Hoodi traces: the rehearsal state rides in full as overrides, so the pinned block backs only the accounts outside
+  it.

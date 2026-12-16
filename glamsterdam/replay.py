@@ -9,6 +9,7 @@ balance on the target is emptied; the canonical Safe v1.4.1 stack is overridden 
 Nothing is signed or sent.
 
 Usage: replay.py --rpc <url> --bundle <bundle.json> --out <dir> [--upto <label text>] [--gas <per-call limit>]
+                 [--block <number>]   (base block; default: the latest)
 Writes <dir>/request.json.gz, <dir>/response.json.gz, <dir>/head.json and <dir>/replay.json (one row per transaction).
 """
 from __future__ import annotations
@@ -66,6 +67,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--upto", help="stop after the first transaction whose label contains this text")
     ap.add_argument("--gas", type=int, help="gas limit per call (default: 16,777,216 before Glamsterdam, else 150M)")
+    ap.add_argument("--block", type=int, help="replay on top of this block (default: the latest)")
     a = ap.parse_args(argv)
     with open(a.bundle) as f:
         bundle = json.load(f)
@@ -74,7 +76,7 @@ def main(argv: list[str]) -> int:
     chain_id = int(rpc.call("eth_chainId", [], "chainId"), 16)
     if chain_id != bundle["chainId"]:
         sys.exit(f"bundle is for chain {bundle['chainId']}, endpoint is chain {chain_id}")
-    head = rpc.call("eth_getBlockByNumber", ["latest", False], "head")
+    head = rpc.call("eth_getBlockByNumber", [hex(a.block) if a.block is not None else "latest", False], "head")
     base_n, base_t = int(head["number"], 16), int(head["timestamp"], 16)
     first = bundle["blocks"][0]
     if first["timestamp"] <= base_t:

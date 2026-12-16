@@ -9,7 +9,7 @@ Writes <out>/per-flow.json and <out>/per-flow.md.
 For each flow, Delta = gasUsed(Glamsterdam) - gasUsed(base), split into:
   base     intrinsic change from EIP-2780 on the same bytes (21,000 -> 15,000 for a call; 53,000 -> 24,000 for a create)
   calldata_mix_gas  standard calldata gas difference between the two bundles: same length, different zero and
-           non-zero byte mix (their proofs differ: chain-bound)
+           non-zero byte mix (chain-bound proofs, Safe owner signatures and deploy data differ)
   floor    the EIP-7976 floor surcharge when the floor binds under Glamsterdam (0 otherwise)
   exec     the remainder: execution repricing (EIP-8037 state gas, EIP-8038 state access, and any other change)
 Every number is MEASURED (eth_simulateV1 gasUsed) except the split, which is DERIVED with txcost's formulas.
@@ -88,8 +88,8 @@ def main(argv: list[str]) -> int:
             used = sum(r["gasUsed"] for r in gr)
             sg = [shape(x) for x in gr]
             so = [shape(y) for y in b]
-            # EIP-2780 on the same bytes, then the calldata difference between the two bundles (proofs are chain-bound,
-            # so each network's bundle carries different proof bytes).
+            # EIP-2780 on the same bytes, then the calldata difference between the two bundles (each network's bundle
+            # carries its own chain-bound proof, Safe signature and deploy bytes at the same lengths).
             d_base = sum(t.intrinsic_gas("glamsterdam", x) - t.intrinsic_gas(base["rule"], x) for x in sg)
             d_bytes = sum(t.intrinsic_gas(base["rule"], x) - t.intrinsic_gas(base["rule"], y) for x, y in zip(sg, so))
             # When the floor binds under Glamsterdam its execution is unknown; the surcharge is then taken against the

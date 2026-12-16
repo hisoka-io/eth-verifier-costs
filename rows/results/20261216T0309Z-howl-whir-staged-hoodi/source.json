@@ -1,0 +1,9 @@
+{
+ "network": "hoodi",
+ "rules": "Glamsterdam (live on Hoodi since 2026-12-15 19:12:24 UTC, timestamp 1797361944)",
+ "endpoint": "https://rpc.hoodi.ethpandaops.io",
+ "block": 4221749,
+ "measuredUtc": "2026-12-16T03:09Z",
+ "clientReportedToProbe": "besu/v26.12.0/linux-x86_64/openjdk-java-25",
+ "clientSource": "probes/saved/20261216T0304Z-hoodi-glam-ethpandaops/summary.json"
+}

@@ -1,0 +1,519 @@
+{
+ "osaka": {
+  "network": "mainnet",
+  "rpc": "https://eth.drpc.org"
+ },
+ "glamsterdam": {
+  "network": "hoodi",
+  "rpc": "https://rpc.hoodi.ethpandaops.io"
+ },
+ "rows": [
+  {
+   "flow": "deploy: 31 deploy.ts transactions (sum)",
+   "transactions": 31,
+   "osaka": 70211453,
+   "osakaSource": "replay",
+   "glamsterdam": 489530578,
+   "delta": 419319125,
+   "base_2780": -830000,
+   "calldata_mix_gas": 0,
+   "state_8037": 482179500,
+   "regular": -62030375,
+   "stateBytes": 315150.0,
+   "verifierOsaka": [],
+   "verifierGlamsterdam": [],
+   "clients": [
+    "besu",
+    "reth"
+   ]
+  },
+  {
+   "flow": "governance batch execute (Gov Safe -> Timelock)",
+   "transactions": 1,
+   "osaka": 2224939,
+   "osakaSource": "trace",
+   "glamsterdam": 3471655,
+   "delta": 1246716,
+   "base_2780": -6000,
+   "calldata_mix_gas": -48,
+   "state_8037": 1370880,
+   "regular": -118116,
+   "stateBytes": 896.0,
+   "verifierOsaka": [
+    803132,
+    151281,
+    151281
+   ],
+   "verifierGlamsterdam": [
+    803132,
+    151281,
+    151281
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "deposit",
+   "transactions": 1,
+   "osaka": 1026374,
+   "osakaSource": "trace",
+   "glamsterdam": 1485482,
+   "delta": 459108,
+   "base_2780": -6000,
+   "calldata_mix_gas": -60,
+   "state_8037": 489600,
+   "regular": -24432,
+   "stateBytes": 320.0,
+   "verifierOsaka": [
+    653846
+   ],
+   "verifierGlamsterdam": [
+    653846
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "private transfer",
+   "transactions": 1,
+   "osaka": 1001436,
+   "osakaSource": "trace",
+   "glamsterdam": 1187828,
+   "delta": 186392,
+   "base_2780": -6000,
+   "calldata_mix_gas": -48,
+   "state_8037": 195840,
+   "regular": -3400,
+   "stateBytes": 128.0,
+   "verifierOsaka": [
+    674719
+   ],
+   "verifierGlamsterdam": [
+    674719
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "withdraw",
+   "transactions": 1,
+   "osaka": 993832,
+   "osakaSource": "trace",
+   "glamsterdam": 1276264,
+   "delta": 282432,
+   "base_2780": -6000,
+   "calldata_mix_gas": 72,
+   "state_8037": 293760,
+   "regular": -5400,
+   "stateBytes": 192.0,
+   "verifierOsaka": [
+    673039
+   ],
+   "verifierGlamsterdam": [
+    673039
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "split",
+   "transactions": 1,
+   "osaka": 954857,
+   "osakaSource": "trace",
+   "glamsterdam": 1060513,
+   "delta": 105656,
+   "base_2780": -6000,
+   "calldata_mix_gas": 36,
+   "state_8037": 97920,
+   "regular": 13700,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    673879
+   ],
+   "verifierGlamsterdam": [
+    673879
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "join",
+   "transactions": 1,
+   "osaka": 1029430,
+   "osakaSource": "trace",
+   "glamsterdam": 1296822,
+   "delta": 267392,
+   "base_2780": -6000,
+   "calldata_mix_gas": 132,
+   "state_8037": 293760,
+   "regular": -20500,
+   "stateBytes": 192.0,
+   "verifierOsaka": [
+    672619
+   ],
+   "verifierGlamsterdam": [
+    672619
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "keystore register",
+   "transactions": 1,
+   "osaka": 805029,
+   "osakaSource": "trace",
+   "glamsterdam": 894369,
+   "delta": 89340,
+   "base_2780": -6000,
+   "calldata_mix_gas": -180,
+   "state_8037": 97920,
+   "regular": -2400,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    634664
+   ],
+   "verifierGlamsterdam": [
+    634664
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "deposit to a keystore account",
+   "transactions": 1,
+   "osaka": 893464,
+   "osakaSource": "trace",
+   "glamsterdam": 919668,
+   "delta": 26204,
+   "base_2780": -6000,
+   "calldata_mix_gas": 36,
+   "state_8037": 0,
+   "regular": 32168,
+   "stateBytes": 0.0,
+   "verifierOsaka": [
+    653846
+   ],
+   "verifierGlamsterdam": [
+    653846
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "keystore spend (withdraw by a keystore account)",
+   "transactions": 1,
+   "osaka": 1002421,
+   "osakaSource": "trace",
+   "glamsterdam": 1204157,
+   "delta": 201736,
+   "base_2780": -6000,
+   "calldata_mix_gas": -204,
+   "state_8037": 195840,
+   "regular": 12100,
+   "stateBytes": 128.0,
+   "verifierOsaka": [
+    673039
+   ],
+   "verifierGlamsterdam": [
+    673039
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "keystore rotate schedule",
+   "transactions": 1,
+   "osaka": 833595,
+   "osakaSource": "trace",
+   "glamsterdam": 923163,
+   "delta": 89568,
+   "base_2780": -6000,
+   "calldata_mix_gas": 48,
+   "state_8037": 97920,
+   "regular": -2400,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    653846
+   ],
+   "verifierGlamsterdam": [
+    653846
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "posting escrow complete",
+   "transactions": 1,
+   "osaka": 891625,
+   "osakaSource": "trace",
+   "glamsterdam": 908833,
+   "delta": 17208,
+   "base_2780": -6000,
+   "calldata_mix_gas": 108,
+   "state_8037": 0,
+   "regular": 23100,
+   "stateBytes": 0.0,
+   "verifierOsaka": [
+    653426
+   ],
+   "verifierGlamsterdam": [
+    653426
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "Kage taker deposit",
+   "transactions": 1,
+   "osaka": 998064,
+   "osakaSource": "trace",
+   "glamsterdam": 1126936,
+   "delta": 128872,
+   "base_2780": -6000,
+   "calldata_mix_gas": 84,
+   "state_8037": 97920,
+   "regular": 36868,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    653846
+   ],
+   "verifierGlamsterdam": [
+    653846
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "Kage maker deposit",
+   "transactions": 1,
+   "osaka": 1062493,
+   "osakaSource": "trace",
+   "glamsterdam": 1419321,
+   "delta": 356828,
+   "base_2780": -6000,
+   "calldata_mix_gas": -120,
+   "state_8037": 391680,
+   "regular": -28732,
+   "stateBytes": 256.0,
+   "verifierOsaka": [
+    653846
+   ],
+   "verifierGlamsterdam": [
+    653846
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "Kage settleSwap",
+   "transactions": 1,
+   "osaka": 1307697,
+   "osakaSource": "trace",
+   "glamsterdam": 1509033,
+   "delta": 201336,
+   "base_2780": -6000,
+   "calldata_mix_gas": 96,
+   "state_8037": 195840,
+   "regular": 11400,
+   "stateBytes": 128.0,
+   "verifierOsaka": [
+    803132
+   ],
+   "verifierGlamsterdam": [
+    803132
+   ],
+   "clients": [
+    "reth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: deposit",
+   "transactions": 1,
+   "osaka": 1088138,
+   "osakaSource": "trace",
+   "glamsterdam": 1392770,
+   "delta": 304632,
+   "base_2780": -6000,
+   "calldata_mix_gas": -96,
+   "state_8037": 293760,
+   "regular": 16968,
+   "stateBytes": 192.0,
+   "verifierOsaka": [
+    653846
+   ],
+   "verifierGlamsterdam": [
+    653846
+   ],
+   "clients": [
+    "Geth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: transfer",
+   "transactions": 1,
+   "osaka": 962035,
+   "osakaSource": "trace",
+   "glamsterdam": 1067691,
+   "delta": 105656,
+   "base_2780": -6000,
+   "calldata_mix_gas": 36,
+   "state_8037": 97920,
+   "regular": 13700,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    674719
+   ],
+   "verifierGlamsterdam": [
+    674719
+   ],
+   "clients": [
+    "Geth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: split",
+   "transactions": 1,
+   "osaka": 978818,
+   "osakaSource": "trace",
+   "glamsterdam": 1084266,
+   "delta": 105448,
+   "base_2780": -6000,
+   "calldata_mix_gas": -72,
+   "state_8037": 97920,
+   "regular": 13600,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    673879
+   ],
+   "verifierGlamsterdam": [
+    673879
+   ],
+   "clients": [
+    "Geth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: join",
+   "transactions": 1,
+   "osaka": 941523,
+   "osakaSource": "trace",
+   "glamsterdam": 1127455,
+   "delta": 185932,
+   "base_2780": -6000,
+   "calldata_mix_gas": -108,
+   "state_8037": 195840,
+   "regular": -3800,
+   "stateBytes": 128.0,
+   "verifierOsaka": [
+    672619
+   ],
+   "verifierGlamsterdam": [
+    672619
+   ],
+   "clients": [
+    "Geth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: withdraw",
+   "transactions": 1,
+   "osaka": 1003007,
+   "osakaSource": "trace",
+   "glamsterdam": 1205055,
+   "delta": 202048,
+   "base_2780": -6000,
+   "calldata_mix_gas": 108,
+   "state_8037": 195840,
+   "regular": 12100,
+   "stateBytes": 128.0,
+   "verifierOsaka": [
+    673039
+   ],
+   "verifierGlamsterdam": [
+    673039
+   ],
+   "clients": [
+    "Geth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: register account",
+   "transactions": 1,
+   "osaka": 804681,
+   "osakaSource": "trace",
+   "glamsterdam": 894105,
+   "delta": 89424,
+   "base_2780": -6000,
+   "calldata_mix_gas": -96,
+   "state_8037": 97920,
+   "regular": -2400,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    634664
+   ],
+   "verifierGlamsterdam": [
+    634664
+   ],
+   "clients": [
+    "Geth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: deposit to the account",
+   "transactions": 1,
+   "osaka": 899044,
+   "osakaSource": "trace",
+   "glamsterdam": 932028,
+   "delta": 32984,
+   "base_2780": -6000,
+   "calldata_mix_gas": 0,
+   "state_8037": 0,
+   "regular": 38984,
+   "stateBytes": 0.0,
+   "verifierOsaka": [
+    653846
+   ],
+   "verifierGlamsterdam": [
+    653846
+   ],
+   "clients": [
+    "Geth"
+   ]
+  },
+  {
+   "flow": "warm pool, client: withdraw from the account",
+   "transactions": 1,
+   "osaka": 1032045,
+   "osakaSource": "trace",
+   "glamsterdam": 1153117,
+   "delta": 121072,
+   "base_2780": -6000,
+   "calldata_mix_gas": -48,
+   "state_8037": 97920,
+   "regular": 29200,
+   "stateBytes": 64.0,
+   "verifierOsaka": [
+    673039
+   ],
+   "verifierGlamsterdam": [
+    673039
+   ],
+   "clients": [
+    "Geth"
+   ]
+  }
+ ]
+}

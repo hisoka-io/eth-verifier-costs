@@ -1,0 +1,9 @@
+{
+ "network": "hoodi",
+ "rules": "Glamsterdam (live on Hoodi since 2026-12-15 19:12:24 UTC, timestamp 1797361944)",
+ "endpoint": "https://ethereum-hoodi-rpc.publicnode.com",
+ "block": 4221749,
+ "measuredUtc": "2026-12-16T03:08Z",
+ "clientReportedToProbe": "Geth/v1.17.11-stable-8f1cb155/linux-amd64/go1.25.14",
+ "clientSource": "probes/saved/20261216T0304Z-hoodi-glam-publicnode/summary.json"
+}
